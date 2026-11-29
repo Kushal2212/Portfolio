@@ -107,17 +107,28 @@ export const settingsSchema = z.object({
   title: z.string().trim().min(2).max(120),
   tagline: z.string().trim().max(200).optional().or(z.literal("")),
   bio: z.string().trim().max(1200).optional().or(z.literal("")),
-  email: z.string().trim().max(160).optional().or(z.literal("")),
+  email: z.email("Enter a valid email address").max(160).optional().or(z.literal("")),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
   location: z.string().trim().max(120).optional().or(z.literal("")),
   education: z.string().trim().max(140).optional().or(z.literal("")),
   hometown: z.string().trim().max(120).optional().or(z.literal("")),
   avatarUrl: safeUrl(500).optional(),
+  heroPortraitUrl: safeUrl(500).optional(),
+  heroBustUrl: safeUrl(500).optional(),
   resumeUrl: safeUrl(500).optional(),
-  availability: z.string().trim().max(120).optional().or(z.literal("")),
   heroNote: z.string().trim().max(200).optional().or(z.literal("")),
   seoTitle: z.string().trim().max(70).optional().or(z.literal("")),
   seoDescription: z.string().trim().max(180).optional().or(z.literal("")),
+  certifications: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(120),
+        issuer: z.string().trim().max(120).optional().or(z.literal("")),
+        year: z.string().trim().max(12).optional().or(z.literal("")),
+      }),
+    )
+    .max(12)
+    .optional(),
   socials: z
     .array(
       z.object({

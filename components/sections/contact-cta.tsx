@@ -14,12 +14,7 @@ export function ContactCTA({ settings }: { settings: Settings }) {
 
       <div className="container-page relative py-24 md:py-32">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground backdrop-blur">
-            <span className="size-1.5 rounded-full bg-brand" />
-            {settings.availability}
-          </div>
-
-          <h2 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl md:text-6xl">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl md:text-6xl">
             Want to work
             <br />
             <span className="font-serif font-normal">together?</span>

@@ -55,6 +55,13 @@ function looksLikePdf(buffer: Buffer) {
   return buffer.subarray(0, 5).toString("ascii") === "%PDF-" && buffer.lastIndexOf("%%EOF") !== -1;
 }
 
+/**
+ * Cutouts are generated server-side (rembg) and stored like other media: on
+ * Cloudinary when configured, otherwise in public/uploads. A cutout failing to
+ * upload must not discard the avatar itself, so the caller treats null as a
+ * soft failure.
+ */
+
 export async function POST(request: Request) {
   const admin = await getAdminUser();
   if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -78,9 +85,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No file provided." }, { status: 400 });
   }
 
+  const purpose = form.get("purpose");
+
   // Résumé uploads are stored as-is (never re-encoded) and are not added to the
   // media library, which only renders images and videos.
-  if (form.get("purpose") === "resume") {
+  if (purpose === "resume") {
     if (!PDF_TYPES.has(file.type) && !/\.pdf$/i.test(file.name)) {
       return NextResponse.json({ error: "The résumé must be a PDF file." }, { status: 400 });
     }
@@ -145,6 +154,27 @@ export async function POST(request: Request) {
     );
   }
 
+  if (purpose === "avatar" && isVideo) {
+    return NextResponse.json(
+      { error: "Choose a JPG, PNG or WebP image for your avatar." },
+      { status: 400 },
+    );
+  }
+
+  if (purpose === "hero" && isVideo) {
+    return NextResponse.json(
+      { error: "Choose a JPG, PNG or WebP image for the hero." },
+      { status: 400 },
+    );
+  }
+
+  if (purpose === "heroBust" && isVideo) {
+    return NextResponse.json(
+      { error: "Choose a JPG, PNG or WebP image for the hero bust." },
+      { status: 400 },
+    );
+  }
+
   if (file.size === 0) {
     return NextResponse.json({ error: "That file is empty." }, { status: 400 });
   }
@@ -177,6 +207,7 @@ export async function POST(request: Request) {
   let width: number | null = null;
   let height: number | null = null;
   let size = file.size;
+  let imageBuffer: Buffer | null = null;
 
   if (isVideo) {
     const source = Buffer.from(await file.arrayBuffer());
@@ -273,6 +304,7 @@ export async function POST(request: Request) {
     width = processed.width;
     height = processed.height;
     size = processed.data.length;
+    imageBuffer = processed.data;
 
     if (isCloudinaryConfigured()) {
       try {
@@ -306,6 +338,29 @@ export async function POST(request: Request) {
         );
       }
     }
+  }
+
+  // Profile picture upload: stored as-is; no background removal, no hero changes.
+  if (purpose === "avatar" && imageBuffer) {
+    revalidatePath("/admin/settings");
+    revalidatePath("/");
+    return NextResponse.json({ ok: true, url, avatarUrl: url });
+  }
+
+  // Hero section upload: the photo is saved exactly as provided (the admin has
+  // already erased the background). No automatic background removal / cutout
+  // generation. Saved as heroPortraitUrl.
+  if (purpose === "hero" && imageBuffer) {
+    revalidatePath("/admin/settings");
+    revalidatePath("/");
+    return NextResponse.json({ ok: true, url, heroPortraitUrl: url });
+  }
+
+  // Mobile hero bust: saved exactly as uploaded, separate from the desktop hero.
+  if (purpose === "heroBust" && imageBuffer) {
+    revalidatePath("/admin/settings");
+    revalidatePath("/");
+    return NextResponse.json({ ok: true, url, heroBustUrl: url });
   }
 
   const media = await prisma.media.create({

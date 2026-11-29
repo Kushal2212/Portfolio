@@ -82,7 +82,7 @@ export function Arcade({ deck }: { deck: MemoryCard[] }) {
                     "group rounded-xl border px-3 py-2.5 text-left transition-colors lg:px-3.5 lg:py-3",
                     active
                       ? "border-brand/40 bg-brand/[0.08] text-foreground"
-                      : "border-border bg-background/40 text-muted-foreground hover:border-brand/25 hover:text-foreground",
+                      : "border-border bg-background/40 text-muted-foreground hover:border-aqua/25 hover:text-foreground",
                   )}
                 >
                   <span className="flex items-center gap-2">

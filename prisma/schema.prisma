@@ -12,12 +12,30 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  ADMIN
+  USER
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  REPLIED
+  ARCHIVED
+}
+
 model User {
   id           String   @id @default(cuid()) @map("_id")
   email        String   @unique
   passwordHash String
   name         String?
-  role         String   @default("ADMIN")
+  role         Role     @default(ADMIN)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
@@ -29,7 +47,7 @@ model Post {
   excerpt     String?
   content     String
   coverImage  String?
-  status      String   @default("DRAFT") // DRAFT | PUBLISHED | SCHEDULED
+  status      PostStatus @default(DRAFT)
   views       Int      @default(0)
   featured    Boolean  @default(false)
   readingTime Int      @default(1)
@@ -106,6 +124,7 @@ model Project {
   repo        String?
   metric      String?
   metricLabel String?
+  // Kept as a string: admin values include spaces ("Open source", "Case study").
   status      String   @default("Live")
   published   Boolean  @default(true)
   order       Int      @default(0)
@@ -122,7 +141,7 @@ model Message {
   subject   String?
   phone     String?
   body      String
-  status    String   @default("UNREAD") // UNREAD | READ | REPLIED | ARCHIVED
+  status    MessageStatus @default(UNREAD)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -167,9 +186,13 @@ model SiteSettings {
   education    String?
   hometown     String?
   avatarUrl    String?
+  // Hero images are uploaded with their background already erased and stored
+  // as-is. The bust is a separate head-and-shoulders image for small screens.
+  heroPortraitUrl String?
+  heroBustUrl  String?
   resumeUrl    String?
   socials      String? // JSON: [{ "label": "GitHub", "href": "..." }]
-  availability String?
+  certifications String? // JSON: [{ "name": "...", "issuer": "...", "year": "..." }]
   heroNote     String?
   seoTitle     String?
   seoDescription String?

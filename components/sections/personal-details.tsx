@@ -62,10 +62,6 @@ export function PersonalDetails({ settings }: { settings: Settings }) {
               Right now
             </span>
             <p className="mt-3 text-sm leading-relaxed text-foreground/90">{settings.heroNote}</p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-strong/20 px-3 py-1.5 text-[11px] text-brand">
-              <span className="size-1.5 rounded-full bg-brand" />
-              {settings.availability}
-            </div>
           </BentoItem>
 
           <BentoItem delay={0.1} className="md:col-span-2">

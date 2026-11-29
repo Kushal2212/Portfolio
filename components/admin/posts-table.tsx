@@ -292,7 +292,7 @@ export function PostsTable({
                   </td>
                   <td className="px-2 py-3">
                     <Link href={`/admin/blog/${post.id}/edit`} className="group block max-w-[180px] sm:max-w-[260px] lg:max-w-[320px]">
-                      <span className="block truncate text-[13px] font-medium group-hover:text-brand">
+                      <span className="block truncate text-[13px] font-medium group-hover:text-aqua">
                         {post.featured && <span className="mr-1.5 text-brand">★</span>}
                         {post.title}
                       </span>

@@ -22,6 +22,10 @@ import { interestsFallback } from "@/lib/content";
 import { BentoItem } from "@/components/aceternity/bento-grid";
 import { Reveal } from "@/components/aceternity/reveal";
 import { SportingAllegiances } from "@/components/interests/sporting-allegiances";
+import {
+  NowPlayingVignette,
+  ScorecardVignette,
+} from "@/components/interests/interest-vignettes";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -92,35 +96,111 @@ export default async function InterestsPage() {
             {interests.map((interest, index) => {
               const Icon = iconMap[interest.icon ?? ""] ?? Sparkles;
               const large = index === 0 || index === 3 || index === 4;
+              const visual =
+                interest.icon === "trophy"
+                  ? "sport"
+                  : interest.icon === "music"
+                    ? "music"
+                    : null;
+
+              const gradient = (
+                <div
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${gradients[index % gradients.length]} opacity-60`}
+                />
+              );
+
+              const iconTile = (
+                <span className="flex size-11 items-center justify-center rounded-2xl border border-border/70 bg-background/60 text-foreground backdrop-blur-sm transition-transform duration-500 group-hover:-rotate-6">
+                  <Icon className="size-5" />
+                </span>
+              );
+
+              const slug = (
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  /{interest.title.toLowerCase().replace(/\s+/g, "-")}
+                </span>
+              );
+
+              const copy = (
+                <>
+                  <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+                    {interest.title}
+                  </h2>
+                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+                    {interest.description}
+                  </p>
+                </>
+              );
+
+              if (visual === "sport") {
+                return (
+                  <BentoItem
+                    key={interest.id ?? interest.title}
+                    delay={index * 0.05}
+                    className="md:col-span-2 min-h-[300px] p-0"
+                  >
+                    {gradient}
+                    <div className="relative grid h-full md:grid-cols-[1.02fr_0.98fr]">
+                      <div className="flex flex-col p-6">
+                        <div className="flex items-start justify-between gap-3">
+                          {iconTile}
+                          {slug}
+                        </div>
+                        <div className="mt-auto max-w-md pt-10">{copy}</div>
+                      </div>
+
+                      <div className="relative min-h-[240px] overflow-hidden md:min-h-0">
+                        <div className="relative -mr-2 mb-4 ml-4 mt-2 md:absolute md:-bottom-4 md:left-4 md:right-0 md:top-8 md:m-0">
+                          <ScorecardVignette />
+                        </div>
+                      </div>
+                    </div>
+                  </BentoItem>
+                );
+              }
+
+              if (visual === "music") {
+                return (
+                  <BentoItem
+                    key={interest.id ?? interest.title}
+                    delay={index * 0.05}
+                    className="min-h-[300px] p-0"
+                  >
+                    {gradient}
+                    <div className="relative flex h-full flex-col">
+                      <div className="relative min-h-[200px] flex-1 overflow-hidden">
+                        <div className="relative -mr-2 mb-2 ml-4 mt-4 md:absolute md:-right-2 md:bottom-2 md:left-4 md:top-[-0.5rem] md:m-0">
+                          <NowPlayingVignette />
+                        </div>
+                      </div>
+                      <div className="relative p-6 pt-4">
+                        <div className="flex items-start justify-between gap-3">
+                          {iconTile}
+                          {slug}
+                        </div>
+                        <div className="mt-4 max-w-md">{copy}</div>
+                      </div>
+                    </div>
+                  </BentoItem>
+                );
+              }
+
               return (
                 <BentoItem
                   key={interest.id ?? interest.title}
                   delay={index * 0.05}
                   className={large ? "md:col-span-2 min-h-[240px]" : "min-h-[200px]"}
                 >
-                  <div
-                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${gradients[index % gradients.length]} opacity-60`}
-                  />
+                  {gradient}
                   <span className="pointer-events-none absolute -bottom-8 -right-4 font-serif text-[9rem] leading-none text-foreground/[0.04]">
                     0{index + 1}
                   </span>
                   <div className="relative flex h-full flex-col">
                     <div className="flex items-start justify-between">
-                      <span className="flex size-11 items-center justify-center rounded-2xl border border-border/70 bg-background/60 text-foreground backdrop-blur-sm transition-transform duration-500 group-hover:-rotate-6">
-                        <Icon className="size-5" />
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                        /{interest.title.toLowerCase().replace(/\s+/g, "-")}
-                      </span>
+                      {iconTile}
+                      {slug}
                     </div>
-                    <div className="mt-auto pt-10">
-                      <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
-                        {interest.title}
-                      </h2>
-                      <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                        {interest.description}
-                      </p>
-                    </div>
+                    <div className="mt-auto pt-10">{copy}</div>
                   </div>
                 </BentoItem>
               );

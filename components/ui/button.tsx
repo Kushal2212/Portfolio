@@ -8,17 +8,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_8px_28px_-14px_rgb(var(--shadow-color)/0.55)]",
-        brand:
-          "bg-brand-strong text-brand-foreground hover:bg-brand-strong/90 shadow-[0_10px_28px_-18px_rgb(var(--shadow-color)/0.45)]",
-        outline:
-          "border border-border bg-transparent hover:bg-muted hover:border-foreground/25",
-        secondary: "bg-muted text-foreground hover:bg-muted/70",
-        ghost: "hover:bg-muted text-foreground/80 hover:text-foreground",
-        link: "text-brand underline-offset-4 hover:underline rounded-none",
-        destructive:
-          "bg-destructive text-white hover:bg-destructive/90 shadow-[0_10px_30px_-16px_rgba(200,50,40,0.7)]",
+        default: "bg-aqua text-aqua-foreground hover:bg-aqua hover:ring-2 hover:ring-aqua hover:ring-offset-2 hover:ring-offset-background hover:shadow-[0_10px_30px_-14px_color-mix(in_oklab,var(--aqua)_75%,transparent)] hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_8px_28px_-14px_rgb(var(--shadow-color)/0.55)]",
+        brand: "bg-aqua text-aqua-foreground hover:bg-aqua hover:ring-2 hover:ring-aqua hover:ring-offset-2 hover:ring-offset-background hover:shadow-[0_10px_30px_-14px_color-mix(in_oklab,var(--aqua)_75%,transparent)] hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_10px_28px_-18px_rgb(var(--shadow-color)/0.45)]",
+        outline: "border border-aqua bg-aqua text-aqua-foreground hover:bg-aqua hover:ring-2 hover:ring-aqua hover:ring-offset-2 hover:ring-offset-background hover:shadow-[0_10px_30px_-14px_color-mix(in_oklab,var(--aqua)_75%,transparent)] hover:-translate-y-0.5 active:scale-[0.98]",
+        secondary: "bg-aqua text-aqua-foreground hover:bg-aqua hover:ring-2 hover:ring-aqua hover:ring-offset-2 hover:ring-offset-background hover:shadow-[0_10px_30px_-14px_color-mix(in_oklab,var(--aqua)_75%,transparent)] hover:-translate-y-0.5 active:scale-[0.98]",
+        ghost: "bg-aqua text-aqua-foreground hover:bg-aqua hover:ring-2 hover:ring-aqua hover:ring-offset-2 hover:ring-offset-background hover:shadow-[0_10px_30px_-14px_color-mix(in_oklab,var(--aqua)_75%,transparent)] hover:-translate-y-0.5 active:scale-[0.98]",
+        link: "text-aqua underline-offset-4 hover:underline hover:text-aqua rounded-none",
+        destructive: "bg-aqua text-aqua-foreground hover:bg-aqua hover:ring-2 hover:ring-aqua hover:ring-offset-2 hover:ring-offset-background hover:shadow-[0_10px_30px_-14px_color-mix(in_oklab,var(--aqua)_75%,transparent)] hover:-translate-y-0.5 active:scale-[0.98]",
       },
       size: {
         default: "h-10 px-5",

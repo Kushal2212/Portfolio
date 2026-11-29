@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, type MessageStatus, type PostStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -217,9 +217,10 @@ async function main() {
     location: "Madi, Sankhuwasabha, Nepal · UTC+5:45",
     education: "BSc.CSIT, Biratnagar Multiple College",
     hometown: "Madi, Sankhuwasabha",
-    avatarUrl: "/images/avatar.jpg",
+    avatarUrl: "/images/avatar.jpeg",
+    heroPortraitUrl: "/images/avatar-cutout.webp",
+    heroBustUrl: "/images/avatar-bust.webp",
     resumeUrl: "/Kushal_Dahal_Resume.pdf",
-    availability: "Open to freelance work",
     heroNote:
       "Working as a full-stack developer at AvyantaTech while finishing my BSc CSIT, and exploring machine learning for agriculture.",
     seoTitle: "Kushal Dahal — Full-Stack Developer in Nepal",
@@ -231,6 +232,7 @@ async function main() {
       { label: "X / Twitter", href: "https://x.com/kushaldahal" },
       { label: "Dribbble", href: "https://dribbble.com/kushaldahal" },
     ]),
+    certifications: "[]",
   };
 
   await prisma.siteSettings.upsert({
@@ -249,7 +251,7 @@ async function main() {
         slug: post.slug,
         excerpt: post.excerpt,
         content: post.content,
-        status: post.status,
+        status: post.status as PostStatus,
         featured: post.featured,
         views: post.views,
         readingTime: Math.max(1, Math.ceil(wordCount / 220)),
@@ -262,37 +264,38 @@ async function main() {
   }
 
   await prisma.interest.deleteMany();
+  const interests = [
+    {
+      title: "Cricket",
+      description:
+        "South Africa, mostly. Test matches, fast bowling and a scorecard I check more often than I should.",
+      icon: "trophy",
+      order: 0,
+    },
+    {
+      title: "Football",
+      description:
+        "Brazil, always. Yellow shirts and the kind of football that makes an ordinary evening better.",
+      icon: "goal",
+      order: 1,
+    },
+    {
+      title: "Music",
+      description:
+        "Atif Aslam, Coke Studio and a long Pakistani playlist. Most of it plays while I am working.",
+      icon: "music",
+      order: 2,
+    },
+    {
+      title: "Side projects",
+      description:
+        "Small apps built to answer a question I had. Some of them even survive the first week.",
+      icon: "code",
+      order: 3,
+    },
+  ];
   await Promise.all(
-    [
-      {
-        title: "Cricket",
-        description:
-          "South Africa, mostly. Test matches, fast bowling and a scorecard I check more often than I should.",
-        icon: "trophy",
-        order: 0,
-      },
-      {
-        title: "Football",
-        description:
-          "Brazil, always. Yellow shirts and the kind of football that makes an ordinary evening better.",
-        icon: "goal",
-        order: 1,
-      },
-      {
-        title: "Music",
-        description:
-          "Atif Aslam, Coke Studio and a long Pakistani playlist. Most of it plays while I am working.",
-        icon: "music",
-        order: 2,
-      },
-      {
-        title: "Side projects",
-        description:
-          "Small apps built to answer a question I had. Some of them even survive the first week.",
-        icon: "code",
-        order: 3,
-      },
-    ].map((data) => prisma.interest.create({ data })),
+    interests.map((data) => prisma.interest.create({ data })),
   );
 
   await prisma.media.upsert({
@@ -305,8 +308,8 @@ async function main() {
     },
     create: {
       id: "seed-avatar",
-      url: "/images/avatar.jpg",
-      filename: "avatar.jpg",
+      url: "/images/avatar.jpeg",
+      filename: "avatar.jpeg",
       altText: "Portrait of Kushal Dahal",
       caption: null,
       published: false,
@@ -328,8 +331,8 @@ async function main() {
     },
     create: {
       id: "seed-studio",
-      url: "/images/studio.jpg",
-      filename: "studio.jpg",
+      url: "/images/studio.jpeg",
+      filename: "studio.jpeg",
       altText: "A collaborative studio workspace",
       caption: "A studio day, somewhere between the sketch and the deploy.",
       published: true,
@@ -342,7 +345,11 @@ async function main() {
   });
 
   await prisma.message.deleteMany();
-  await Promise.all(messages.map((data) => prisma.message.create({ data })));
+  await Promise.all(
+    messages.map((data) =>
+      prisma.message.create({ data: { ...data, status: data.status as MessageStatus } }),
+    ),
+  );
 
   // ── Analytics history ─────────────────────────────────────────────────────
   await prisma.visit.deleteMany();
@@ -428,7 +435,7 @@ async function main() {
   }
 
   console.log(
-    `Seeded: 1 admin, ${posts.length} posts, ${messages.length} messages, 6 interests, ${visits.length} visits.`,
+    `Seeded: 1 admin, ${posts.length} posts, ${messages.length} messages, ${interests.length} interests, ${visits.length} visits.`,
   );
   console.log(`Admin login: ${adminEmail} / ${adminPassword}`);
 }

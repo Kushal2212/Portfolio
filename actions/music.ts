@@ -86,7 +86,7 @@ export async function createTrackAction(formData: FormData): Promise<Result> {
   try {
     const max = await prisma.track.aggregate({ _max: { order: true } });
     await prisma.track.create({
-      data: { ...parsed.data, order: (max._max.order ?? 0) + 1 },
+      data: { ...parsed.data, order: (max._max.order ?? -1) + 1 },
     });
     revalidateMusic();
     return { ok: true };

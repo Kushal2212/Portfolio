@@ -50,9 +50,6 @@ export default async function ContactPage({
               </p>
             </div>
             <div className="flex flex-wrap gap-2 lg:justify-end">
-              <Badge variant="success">
-                <span className="size-1.5 rounded-full bg-emerald-500" /> {settings.availability}
-              </Badge>
               <Badge variant="outline">
                 <Clock className="size-3" /> Usually a day or two
               </Badge>
@@ -145,7 +142,7 @@ export default async function ContactPage({
             <a
               href={settings.resumeUrl}
               download
-              className="group flex items-center justify-between rounded-2xl border border-border bg-surface/60 px-5 py-4 text-sm transition-colors hover:border-brand/40"
+              className="group flex items-center justify-between rounded-2xl border border-border bg-surface/60 px-5 py-4 text-sm transition-colors hover:border-aqua/40"
             >
               Prefer the one-page version?
               <span className="inline-flex items-center gap-1 text-brand">

@@ -1,8 +1,9 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
-import { parseSocials } from "@/lib/utils";
+import { parseCertifications, parseSocials, type Certification } from "@/lib/utils";
 
 export type SocialLink = { label: string; href: string };
+export type { Certification };
 
 export type Settings = {
   fullName: string;
@@ -15,12 +16,14 @@ export type Settings = {
   education: string;
   hometown: string;
   avatarUrl: string;
+  heroPortraitUrl: string;
+  heroBustUrl: string;
   resumeUrl: string;
-  availability: string;
   heroNote: string;
   seoTitle: string;
   seoDescription: string;
   socials: SocialLink[];
+  certifications: Certification[];
 };
 
 export const defaultSettings: Settings = {
@@ -33,9 +36,10 @@ export const defaultSettings: Settings = {
   location: "Madi, Sankhuwasabha, Nepal",
   education: "BSc.CSIT, Biratnagar Multiple College",
   hometown: "Madi, Sankhuwasabha",
-  avatarUrl: "/images/avatar.jpg",
+  avatarUrl: "/images/avatar.jpeg",
+  heroPortraitUrl: "/images/avatar-cutout.webp",
+  heroBustUrl: "/images/avatar-bust.webp",
   resumeUrl: "/Kushal_Dahal_Resume.pdf",
-  availability: "Open to freelance work",
   heroNote:
     "Working as a full-stack developer at AvyantaTech while finishing my BSc CSIT, and exploring machine learning for agriculture.",
   seoTitle: "Kushal Dahal — Full-Stack Developer in Nepal",
@@ -46,12 +50,14 @@ export const defaultSettings: Settings = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/kushal-dahal-a0449b2a1/" },
     { label: "X / Twitter", href: "https://x.com/KushalD21609720" },
   ],
+  certifications: [],
 };
 
 export const getSettings = cache(async (): Promise<Settings> => {
   try {
     const row = await prisma.siteSettings.findUnique({ where: { id: "singleton" } });
     if (!row) return defaultSettings;
+    const parsedSocials = parseSocials(row.socials);
     return {
       fullName: row.fullName || defaultSettings.fullName,
       title: row.title || defaultSettings.title,
@@ -63,14 +69,18 @@ export const getSettings = cache(async (): Promise<Settings> => {
       education: row.education || defaultSettings.education,
       hometown: row.hometown || defaultSettings.hometown,
       avatarUrl: row.avatarUrl || defaultSettings.avatarUrl,
+      heroPortraitUrl: row.heroPortraitUrl || defaultSettings.heroPortraitUrl,
+      heroBustUrl: row.heroBustUrl || defaultSettings.heroBustUrl,
       resumeUrl: row.resumeUrl || defaultSettings.resumeUrl,
-      availability: row.availability || defaultSettings.availability,
       heroNote: row.heroNote || defaultSettings.heroNote,
       seoTitle: row.seoTitle || defaultSettings.seoTitle,
       seoDescription: row.seoDescription || defaultSettings.seoDescription,
-      socials: parseSocials(row.socials).length ? parseSocials(row.socials) : defaultSettings.socials,
+      socials: parsedSocials.length ? parsedSocials : defaultSettings.socials,
+      certifications: parseCertifications(row.certifications),
     };
-  } catch {
+  } catch (error) {
+    // Surface schema/DB drift instead of silently showing fallback content.
+    console.error("Could not load site settings; using defaults", error);
     return defaultSettings;
   }
 });

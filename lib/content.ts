@@ -125,12 +125,6 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
-export const certifications = [
-  { name: "AWS Certified Developer — Associate", issuer: "Amazon Web Services", year: "2024" },
-  { name: "Professional Scrum Master I", issuer: "Scrum.org", year: "2023" },
-  { name: "Google UX Design Certificate", issuer: "Google", year: "2021" },
-];
-
 // Real testimonials live in the admin panel. Keep this empty rather than
 // showing invented quotes when there are no published rows.
 export const testimonials: {

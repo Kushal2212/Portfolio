@@ -64,7 +64,7 @@ export function Navbar({ location, name }: { location?: string; name?: string })
       >
         <Logo className="pl-1" name={name} />
 
-        <div className="hidden items-center gap-0.5 md:flex">
+        <div className="hidden items-center gap-0.5 lg:flex">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
@@ -90,12 +90,8 @@ export function Navbar({ location, name }: { location?: string; name?: string })
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground lg:flex">
-            <span className="size-1.5 rounded-full bg-brand" />
-            open to work
-          </span>
           <ThemeToggle />
-          <Button asChild size="sm" className="ml-1 hidden rounded-full sm:inline-flex">
+          <Button asChild size="sm" className="ml-1 hidden rounded-full sm:inline-flex bg-aqua text-aqua-foreground hover:bg-aqua/90">
             <Link href="/contact">
               Say hello <ArrowUpRight className="size-3.5" />
             </Link>
@@ -103,7 +99,7 @@ export function Navbar({ location, name }: { location?: string; name?: string })
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon-sm" className="rounded-full md:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon-sm" className="rounded-full lg:hidden" aria-label="Open menu">
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>

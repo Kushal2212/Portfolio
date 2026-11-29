@@ -3,8 +3,16 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Download, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Download,
+  Lock,
+  MapPin,
+  MousePointer2,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { SocialLinks } from "@/components/shared/social-links";
 import type { Settings } from "@/lib/settings";
 
@@ -52,6 +60,20 @@ function useHeroReducedMotion() {
     () => false,
   );
 }
+
+const BADGE_MESSAGES = [
+  "Full-stack engineer",
+  "Next.js + Node.js",
+  "AI for agriculture",
+  "Madi, Sankhuwasabha",
+];
+
+const TYPING_PHRASES = [
+  "a site that feels calm.",
+  "a dashboard people use.",
+  "a model for leaf disease.",
+  "something worth shipping.",
+];
 
 type NameChar = {
   el: HTMLElement;
@@ -235,7 +257,7 @@ function HeroName({ name, reduce }: { name: string; reduce: boolean }) {
   let charIndex = 0;
 
   return (
-    <h1 ref={headingRef} className="hero-name" aria-label={name}>
+    <h1 ref={headingRef} className="hero-name text-center" aria-label={name}>
       {words.map((word, rowIndex) => (
         <span className="hero-name-row" aria-hidden="true" key={`${word}-${rowIndex}`}>
           {Array.from(word).map((character, index) => (
@@ -254,161 +276,415 @@ function HeroName({ name, reduce }: { name: string; reduce: boolean }) {
   );
 }
 
-/**
- * Portrait with an upward wipe reveal, a floating morphing frame, cursor tilt,
- * a soft light sheen and a spinning availability badge.
- */
-function HeroPhoto({
-  src,
-  name,
-  reduce,
-}: {
-  src: string;
-  name: string;
-  reduce: boolean;
-}) {
-  const frameRef = React.useRef<HTMLDivElement>(null);
+/** Rotating pill above the headline — a quiet version of the reference badge. */
+function RotatingBadge({ reduce }: { reduce: boolean }) {
+  const [index, setIndex] = React.useState(0);
+
+  React.useEffect(() => {
+    if (reduce) return;
+    const id = window.setInterval(
+      () => setIndex((value) => (value + 1) % BADGE_MESSAGES.length),
+      3_200,
+    );
+    return () => window.clearInterval(id);
+  }, [reduce]);
+
+  return (
+    <div
+      className="hero-rise inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-[11px] font-medium text-muted-foreground shadow-[0_1px_0_rgb(255_255_255/0.4)_inset,0_10px_30px_-24px_rgb(var(--shadow-color)/0.5)] backdrop-blur"
+      style={{ "--hero-delay": "0.05s" } as React.CSSProperties}
+    >
+      <Sparkles className="size-3.5 text-brand" aria-hidden="true" />
+      <span className="sr-only">Full-stack engineer based in Nepal</span>
+      <span
+        aria-hidden="true"
+        key={index}
+        className="hero-badge-cycle inline-block min-w-[12.5rem] text-center"
+      >
+        {BADGE_MESSAGES[index]}
+      </span>
+    </div>
+  );
+}
+
+/** Types, pauses, deletes and moves to the next phrase. */
+function useTypingSimulation(phrases: string[], reduce: boolean) {
+  const [text, setText] = React.useState(phrases[0] ?? "");
 
   React.useEffect(() => {
     if (reduce) return;
 
-    const frame = frameRef.current;
-    if (!frame) return;
+    let cancelled = false;
+    let index = 0;
+    let position = (phrases[0] ?? "").length;
+    let deleting = false;
+    let timer = 0;
 
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+    const step = () => {
+      if (cancelled) return;
+      const phrase = phrases[index] ?? "";
 
-      const rotateY = (event.clientX / window.innerWidth - 0.5) * 14;
-      const rotateX = (0.5 - event.clientY / window.innerHeight) * 10;
-      const rect = frame.getBoundingClientRect();
-      const sheenX = ((event.clientX - rect.left) / rect.width) * 100;
-      const sheenY = ((event.clientY - rect.top) / rect.height) * 100;
+      if (!deleting) {
+        position += 1;
+        setText(phrase.slice(0, position));
+        if (position >= phrase.length) {
+          deleting = true;
+          timer = window.setTimeout(step, 2_200);
+          return;
+        }
+        timer = window.setTimeout(step, 52 + Math.random() * 48);
+        return;
+      }
 
-      frame.style.setProperty("--ry", `${rotateY.toFixed(1)}deg`);
-      frame.style.setProperty("--rx", `${rotateX.toFixed(1)}deg`);
-      frame.style.setProperty("--mx", `${sheenX.toFixed(0)}%`);
-      frame.style.setProperty("--my", `${sheenY.toFixed(0)}%`);
+      position -= 1;
+      setText(phrase.slice(0, Math.max(0, position)));
+      if (position <= 0) {
+        deleting = false;
+        index = (index + 1) % phrases.length;
+        timer = window.setTimeout(step, 320);
+        return;
+      }
+      timer = window.setTimeout(step, 26 + Math.random() * 22);
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onPointerMove);
-  }, [reduce]);
+    timer = window.setTimeout(step, 2_400);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [phrases, reduce]);
+
+  return reduce ? (phrases[0] ?? "") : text;
+}
+
+/** Isolated so the typing loop does not re-render the whole hero. */
+function TypingCommandText({ reduce }: { reduce: boolean }) {
+  const typed = useTypingSimulation(TYPING_PHRASES, reduce);
 
   return (
-    <div className="hero-photo">
-      <div ref={frameRef} className="hero-photo-frame">
-        <Image
-          src={src}
-          alt={`Portrait of ${name}`}
-          fill
-          priority
-          sizes="(max-width: 1024px) 80vw, 420px"
-          className="object-cover object-[50%_38%]"
-        />
-      </div>
+    <span
+      aria-hidden="true"
+      className="relative inline-block max-w-full whitespace-nowrap align-baseline text-foreground max-sm:overflow-hidden max-sm:text-ellipsis"
+    >
+      {typed}
+      <span className="hero-caret" />
+      <span className="hero-typing-tip hidden sm:inline-flex">
+        <MousePointer2 className="size-2.5" aria-hidden="true" />
+        your idea
+      </span>
+    </span>
+  );
+}
 
-      <svg className="hero-badge" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        <defs>
-          <path
-            id="hero-badge-ring"
-            d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"
-          />
-        </defs>
-        <circle
-          cx="60"
-          cy="60"
-          r="58"
-          fill="var(--card)"
-          stroke="var(--border)"
-          strokeWidth="1"
+/** Dotted radial arch with tick marks behind the copy. */
+function RadialDial() {
+  const ticks = React.useMemo(() => {
+    const cx = 600;
+    const cy = 600;
+    const radius = 540;
+
+    // Round to a stable precision: server (Node) and client (browser) `Math.cos`
+    // / `Math.sin` can differ in the last bit, which breaks SSR hydration.
+    const round = (value: number) => Math.round(value * 1000) / 1000;
+
+    return Array.from({ length: 57 }, (_, index) => {
+      const angle = Math.PI + (index / 56) * Math.PI;
+      const long = index % 7 === 0;
+      const inner = radius - (long ? 34 : 18);
+      return {
+        x1: round(cx + Math.cos(angle) * inner),
+        y1: round(cy + Math.sin(angle) * inner),
+        x2: round(cx + Math.cos(angle) * radius),
+        y2: round(cy + Math.sin(angle) * radius),
+        long,
+      };
+    });
+  }, []);
+
+  return (
+    <svg
+      className="hero-dial text-brand"
+      viewBox="0 0 1200 620"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M60 600 A540 540 0 0 1 1140 600"
+        stroke="currentColor"
+        strokeOpacity="0.32"
+        strokeWidth="1"
+        strokeDasharray="0.5 8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M100 600 A500 500 0 0 1 1100 600"
+        stroke="currentColor"
+        strokeOpacity="0.14"
+        strokeWidth="1"
+        strokeDasharray="0.5 13"
+        strokeLinecap="round"
+      />
+      {ticks.map((tick, index) => (
+        <line
+          key={index}
+          x1={tick.x1}
+          y1={tick.y1}
+          x2={tick.x2}
+          y2={tick.y2}
+          stroke="currentColor"
+          strokeOpacity={tick.long ? 0.4 : 0.22}
+          strokeWidth={tick.long ? 1.4 : 1}
+          strokeLinecap="round"
         />
-        <text>
-          <textPath href="#hero-badge-ring">
-            Open for work • Open for work •{" "}
-          </textPath>
-        </text>
-        <circle className="hero-badge-dot" cx="60" cy="60" r="6" />
-      </svg>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * Background-removed portrait so it blends straight into the page — no card,
+ * border, circle or crop mask. On wide screens it stands inside the left side
+ * of the radial dial; on smaller screens it sits above the badge.
+ */
+function HeroPortrait({
+  settings,
+  className,
+  src,
+}: {
+  settings: Settings;
+  className: string;
+  src: string;
+}) {
+  return (
+    <div className={className}>
+      <Image
+        src={src}
+        alt={`Portrait of ${settings.fullName}`}
+        fill
+        priority
+        quality={90}
+        sizes="(min-width: 1280px) 21rem, 14rem"
+        className="object-contain"
+      />
+    </div>
+  );
+}
+
+/**
+ * The product shot: a small workspace dashboard that rises from the bottom
+ * edge.
+ */
+function HeroDashboard({ settings }: { settings: Settings }) {
+  return (
+    <div className="hero-dashboard">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card/95 shadow-[0_2px_4px_rgb(var(--shadow-color)/0.04),0_40px_90px_-60px_rgb(var(--shadow-color)/0.75)] backdrop-blur">
+        <div className="flex items-center gap-2 border-b border-border/70 bg-surface/60 px-3 py-2 sm:gap-3 sm:px-4">
+          <span className="flex shrink-0 gap-1.5" aria-hidden="true">
+            <span className="size-2 rounded-full bg-destructive/40" />
+            <span className="size-2 rounded-full bg-amber-400/50" />
+            <span className="size-2 rounded-full bg-brand/50" />
+          </span>
+
+          <span className="mx-auto flex min-w-0 items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-[9px] text-muted-foreground sm:text-[10px]">
+            <Lock className="size-2.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">kushal.dahal / workspace</span>
+          </span>
+
+          <span className="hidden shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground sm:flex">
+            <span className="size-1.5 rounded-full bg-brand" />
+            Local
+          </span>
+        </div>
+
+        <div className="flex items-center gap-4 p-4 sm:p-5">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold sm:text-base">
+              {settings.fullName}
+            </p>
+            <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-[13px]">
+              {settings.title} · {settings.hometown}
+            </p>
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-1 text-[10px] text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-brand" />
+              Building at AvyantaTech
+            </span>
+          </div>
+
+          <div className="ml-auto hidden shrink-0 text-right sm:block">
+            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+              Local time
+            </p>
+            <p className="mt-1">
+              <LocalTime />
+            </p>
+          </div>
+        </div>
+
+        <div className="hidden gap-6 border-t border-border/70 p-5 sm:p-6 lg:grid lg:grid-cols-[1.35fr_0.65fr]">
+          <div>
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+              Toolbox
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {["Next.js", "React", "Node.js", "Python", "PostgreSQL", "Prisma"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[11px] text-foreground/80"
+                  >
+                    {item}
+                  </span>
+                ),
+              )}
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-border/70 bg-background/60 p-3">
+                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Currently
+                </p>
+                <p className="mt-1.5 text-[13px] leading-snug text-foreground/90">
+                  Full-stack developer at AvyantaTech
+                </p>
+              </div>
+              <div className="rounded-xl border border-border/70 bg-background/60 p-3">
+                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Studying
+                </p>
+                <p className="mt-1.5 text-[13px] leading-snug text-foreground/90">
+                  BSc CSIT, final year
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-border/70 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+              Now
+            </p>
+            <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+              {settings.heroNote}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="size-3" aria-hidden="true" />
+                {settings.hometown}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="size-1 rounded-full bg-brand" />
+                <LocalTime />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
 export function Hero({ settings }: { settings: Settings }) {
   const reduce = useHeroReducedMotion();
-  const heroCopy = [settings.tagline, settings.heroNote]
-    .filter(Boolean)
-    .map((line) => line.trim().replace(/[.!?]+$/, ""))
-    .join(". ")
-    .concat(".");
 
   return (
-    <section className="relative overflow-hidden pb-10 pt-28 sm:pt-40 lg:pb-16 lg:pt-44">
+    <section className="relative overflow-hidden pb-10 pt-28 sm:pt-36 lg:pb-[500px] lg:pt-40">
+      <RadialDial />
+      <HeroPortrait settings={settings} className="hero-portrait" src={settings.heroPortraitUrl} />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] bg-[radial-gradient(60%_55%_at_50%_18%,color-mix(in_oklab,var(--brand-strong)_42%,transparent),transparent_72%)]"
+      />
+
       <div className="container-page relative z-10">
-        <div className="grid items-center gap-10 sm:gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-          <div>
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card/70 py-1 pl-3 pr-3.5 backdrop-blur-sm">
-              <span className="size-1.5 rounded-full bg-brand" />
-              <span className="text-[11px] text-muted-foreground">{settings.availability}</span>
-            </div>
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <HeroPortrait
+            settings={settings}
+            className="hero-portrait-inline"
+            src={settings.heroBustUrl}
+          />
+          <RotatingBadge reduce={reduce} />
 
-            <div className="mt-6">
-              <HeroName name={settings.fullName} reduce={reduce} />
-            </div>
-
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              A <span className="text-foreground">full-stack engineer</span> based in{" "}
-              {settings.hometown}.
-            </p>
-
-            <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-muted-foreground sm:text-[1.05rem]">
-              {heroCopy}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" variant="brand" className="group">
-                <Link href="/blog">
-                  Read the blog
-                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="group bg-background/50">
-                <Link href="/contact">
-                  Say hello
-                  <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="ghost" className="group text-muted-foreground">
-                <a href={settings.resumeUrl} download>
-                  <Download className="size-4 transition-transform group-hover:translate-y-0.5" />
-                  Resume
-                </a>
-              </Button>
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <SocialLinks socials={settings.socials} />
-              <span className="hidden h-4 w-px bg-border sm:block" />
-              <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="size-3" /> {settings.location.split("·")[0]?.trim()}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="size-1 rounded-full bg-muted-foreground/50" />
-                  <LocalTime />
-                </span>
-              </div>
-            </div>
+          <div className="mt-6">
+            <HeroName name={settings.fullName} reduce={reduce} />
           </div>
 
-          <div className="relative mx-auto w-full max-w-[430px] lg:mx-0 lg:justify-self-end">
-            <HeroPhoto
-              src={settings.avatarUrl}
-              name={settings.fullName}
-              reduce={reduce}
+          <p
+            className="hero-rise mt-6 max-w-xl text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl"
+            style={{ "--hero-delay": "0.2s" } as React.CSSProperties}
+          >
+            I build <span className="text-foreground">web apps and AI tools</span>{" "}
+            that are calm, useful and fast — from {settings.hometown}.
+          </p>
+
+          <Link
+            href="/contact"
+            aria-label="Start a project"
+            className="hero-rise group mt-8 flex w-full max-w-xl items-center gap-3 rounded-full border border-aqua bg-card/85 p-2 pl-4 text-left shadow-[0_1px_0_rgb(255_255_255/0.5)_inset,0_18px_50px_-40px_rgb(var(--shadow-color)/0.7)] backdrop-blur transition-colors"
+            style={{ "--hero-delay": "0.3s" } as React.CSSProperties}
+          >
+            <Search
+              className="size-4 shrink-0 text-muted-foreground"
+              aria-hidden="true"
             />
+            <span className="min-w-0 flex-1 text-sm text-muted-foreground">
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/70 max-[380px]:hidden sm:text-[10px]">
+                I need{" "}
+              </span>
+              <TypingCommandText reduce={reduce} />
+            </span>
+
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-aqua px-4 py-2 text-xs font-medium text-aqua-foreground transition-transform group-hover:-translate-y-0.5">
+              <span className="hidden sm:inline">Start a project</span>
+              <span className="sm:hidden">Start</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </span>
+          </Link>
+
+          <div
+            className="hero-rise mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm"
+            style={{ "--hero-delay": "0.4s" } as React.CSSProperties}
+          >
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Or read about how I work
+              <ArrowDownRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </Link>
+            <span className="hidden h-3 w-px bg-border sm:block" />
+            <a
+              href={settings.resumeUrl}
+              download
+              className="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Download className="size-3.5" aria-hidden="true" />
+              Résumé
+            </a>
+          </div>
+
+          <div
+            className="hero-rise mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
+            style={{ "--hero-delay": "0.5s" } as React.CSSProperties}
+          >
+            <SocialLinks socials={settings.socials} />
+            <span className="hidden h-4 w-px bg-border sm:block" />
+            <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="size-3" aria-hidden="true" />
+                {settings.location.split("·")[0]?.trim()}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="size-1 rounded-full bg-muted-foreground/50" />
+                <LocalTime />
+              </span>
+            </div>
           </div>
         </div>
       </div>
+
+      <HeroDashboard settings={settings} />
     </section>
   );
 }

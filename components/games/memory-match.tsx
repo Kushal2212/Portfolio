@@ -215,7 +215,7 @@ export function MemoryMatch({ deck: initialDeck }: { deck: MemoryCard[] }) {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium transition-colors hover:border-brand/40 hover:text-brand"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium transition-colors hover:border-aqua/40 hover:text-brand"
             >
               <RotateCcw className="size-3.5" /> New deck
             </button>

@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div className="flex flex-wrap gap-1.5">
                   {post.tags.map((tag) => (
                     <Link key={tag.id} href={`/blog?tag=${encodeURIComponent(tag.name)}`}>
-                      <Badge variant="outline" className="hover:border-brand/40 hover:text-foreground">
+                      <Badge variant="outline" className="hover:border-aqua/40 hover:text-foreground">
                         #{tag.name}
                       </Badge>
                     </Link>
@@ -184,7 +184,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       <a
                         key={heading.id}
                         href={`#${heading.id}`}
-                        className="block border-l-2 border-transparent py-1.5 text-xs leading-snug text-muted-foreground transition-colors hover:border-brand hover:text-foreground"
+                        className="block border-l-2 border-transparent py-1.5 text-xs leading-snug text-muted-foreground transition-colors hover:border-aqua hover:text-foreground"
                         style={{ paddingLeft: heading.level === 3 ? "1.5rem" : "0.9rem" }}
                       >
                         {heading.text}

@@ -353,7 +353,7 @@ export function MediaManager({
               <div
                 key={item.id}
                 className={cn(
-                  "group relative overflow-hidden rounded-lg border border-border bg-muted transition-all hover:border-brand/50",
+                  "group relative overflow-hidden rounded-lg border border-border bg-muted transition-all hover:border-aqua/50",
                   selected.includes(item.id) && "ring-2 ring-brand",
                 )}
               >

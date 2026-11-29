@@ -52,6 +52,9 @@ and visitor history with sample data.
 | `npm run db:studio` | Open Prisma Studio                                       |
 | `npm run setup`     | `db:push` (seed separately if you want demo content)     |
 
+`npm start` binds port 3000. Stop a running `npm run dev` on the same port first,
+otherwise it exits with `EADDRINUSE` and you keep serving the dev build.
+
 The database is MongoDB (Atlas or local). `DATABASE_URL` must include the
 database name before any query string, e.g.
 `mongodb+srv://user:pass@cluster0.example.mongodb.net/portfolio`.
@@ -139,10 +142,28 @@ accident.
 | `CLOUDINARY_CLOUD_NAME`        | No       | Enables remote media storage                                   |
 | `CLOUDINARY_API_KEY`           | No       | Cloudinary upload/delete signing                               |
 | `CLOUDINARY_API_SECRET`        | No       | Cloudinary upload/delete signing                               |
+| `REMBG_PYTHON`                 | No       | Python interpreter with `rembg` for avatar cutouts             |
 | `ALLOW_DB_SEED`                | No       | Must be `true` before the demo seed script will run            |
 
 Without Resend or Turnstile, contact messages still save to the database. Without
 Cloudinary, uploads go to `public/uploads/`.
+
+Avatar uploads remove the background automatically for the frameless hero
+portrait. That step uses [rembg](https://github.com/danielgatis/rembg), invoked
+as a local Python process. Install it on the server with:
+
+```bash
+python3 -m pip install --user "rembg[cpu]"
+```
+
+The first removal downloads the `isnet-general-use` model (~180 MB); run one
+upload once so it is cached (`~/.rembg/models/`). The photo is segmented twice
+— once on the full frame to find the subject, once on a tight padded crop —
+then mask noise is removed, background colour bleeding is cleared from soft
+edges and a restrained sharpening pass is applied before trimming. Set
+`REMBG_PYTHON` if the interpreter lives in a virtualenv. When Python or rembg
+is unavailable the avatar still uploads and the hero keeps its previous
+cutout.
 
 To switch media storage to Cloudinary later, add `CLOUDINARY_CLOUD_NAME`,
 `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` to `.env` and restart. New
@@ -207,7 +228,9 @@ proxy.ts           Route protection for /admin/*
 ### Database notes
 
 The schema targets MongoDB. Run `npx prisma db push` to create collections and
-indexes; add demo content only with `ALLOW_DB_SEED=true npm run db:seed`. The
+indexes; `npm run build` only generates the Prisma client, so run `npm run db:push`
+again after every schema change and once on each new deployment database.
+Add demo content only with `ALLOW_DB_SEED=true npm run db:seed`. The
 seed is destructive: it replaces posts, interests, messages and visitor history,
 and upserts settings plus the two seeded media records. It is blocked in
 production and when `ALLOW_DB_SEED` is not explicitly `true`.

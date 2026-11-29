@@ -10,7 +10,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { getSettings } from "@/lib/settings";
-import { skillGroups, timeline, certifications } from "@/lib/content";
+import { skillGroups, timeline } from "@/lib/content";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Timeline } from "@/components/aceternity/timeline";
 import { Reveal } from "@/components/aceternity/reveal";
@@ -76,7 +76,7 @@ export default async function AboutPage() {
                     <Download className="size-4" /> Download resume
                   </a>
                 </Button>
-                <Button asChild variant="outline" className="rounded-full">
+                <Button asChild variant="outline" className="rounded-full border-aqua">
                   <Link href="/contact">
                     Say hello <ArrowUpRight className="size-4" />
                   </Link>
@@ -221,29 +221,35 @@ export default async function AboutPage() {
             ))}
           </div>
 
-          <Reveal className="mt-12 rounded-2xl border border-border bg-card p-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Certifications
-            </p>
-            <ul className="mt-4 divide-y divide-border">
-              {certifications.map((cert) => (
-                <li
-                  key={cert.name}
-                  className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
-                >
-                  <span>
-                    {cert.name}
-                    <span className="ml-2 text-xs text-muted-foreground">
-                      · {cert.issuer}
+          {settings.certifications.length > 0 && (
+            <Reveal className="mt-12 rounded-2xl border border-border bg-card p-6">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                Certifications
+              </p>
+              <ul className="mt-4 divide-y divide-border">
+                {settings.certifications.map((cert, index) => (
+                  <li
+                    key={`${cert.name}-${index}`}
+                    className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                  >
+                    <span>
+                      {cert.name}
+                      {cert.issuer && (
+                        <span className="ml-2 text-xs text-muted-foreground">
+                          · {cert.issuer}
+                        </span>
+                      )}
                     </span>
-                  </span>
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    {cert.year}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+                    {cert.year && (
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        {cert.year}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
         </div>
       </section>
     </>

@@ -309,7 +309,7 @@ export function Turntable({
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Listen to ${active.title} by ${active.artist} on Spotify`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-[11px] font-medium transition-colors hover:border-brand/40 hover:text-brand"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-[11px] font-medium transition-colors hover:border-aqua/40 hover:text-brand"
               >
                 <span className="hidden sm:inline">Listen</span>
                 <ArrowUpRight className="size-3.5" />

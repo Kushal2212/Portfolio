@@ -17,6 +17,14 @@ export async function updateSettingsAction(formData: FormData): Promise<Result> 
     if (label && href) socials.push({ label, href });
   }
 
+  const certifications: { name: string; issuer: string; year: string }[] = [];
+  for (let i = 0; i < 12; i++) {
+    const name = String(formData.get(`certName-${i}`) || "").trim();
+    const issuer = String(formData.get(`certIssuer-${i}`) || "").trim();
+    const year = String(formData.get(`certYear-${i}`) || "").trim();
+    if (name) certifications.push({ name, issuer, year });
+  }
+
   const parsed = settingsSchema.safeParse({
     fullName: String(formData.get("fullName") || ""),
     title: String(formData.get("title") || ""),
@@ -28,11 +36,13 @@ export async function updateSettingsAction(formData: FormData): Promise<Result> 
     education: String(formData.get("education") || ""),
     hometown: String(formData.get("hometown") || ""),
     avatarUrl: String(formData.get("avatarUrl") || ""),
+    heroPortraitUrl: String(formData.get("heroPortraitUrl") || ""),
+    heroBustUrl: String(formData.get("heroBustUrl") || ""),
     resumeUrl: String(formData.get("resumeUrl") || ""),
-    availability: String(formData.get("availability") || ""),
     heroNote: String(formData.get("heroNote") || ""),
     seoTitle: String(formData.get("seoTitle") || ""),
     seoDescription: String(formData.get("seoDescription") || ""),
+    certifications,
     socials,
   });
 
@@ -62,11 +72,13 @@ export async function updateSettingsAction(formData: FormData): Promise<Result> 
         education: data.education || null,
         hometown: data.hometown || null,
         avatarUrl: data.avatarUrl || null,
+        heroPortraitUrl: data.heroPortraitUrl || null,
+        heroBustUrl: data.heroBustUrl || null,
         resumeUrl: data.resumeUrl || null,
-        availability: data.availability || null,
         heroNote: data.heroNote || null,
         seoTitle: data.seoTitle || null,
         seoDescription: data.seoDescription || null,
+        certifications: JSON.stringify(certifications),
         socials: JSON.stringify(socials),
       },
       update: {
@@ -80,11 +92,13 @@ export async function updateSettingsAction(formData: FormData): Promise<Result> 
         education: data.education || null,
         hometown: data.hometown || null,
         avatarUrl: data.avatarUrl || null,
+        heroPortraitUrl: data.heroPortraitUrl || null,
+        heroBustUrl: data.heroBustUrl || null,
         resumeUrl: data.resumeUrl || null,
-        availability: data.availability || null,
         heroNote: data.heroNote || null,
         seoTitle: data.seoTitle || null,
         seoDescription: data.seoDescription || null,
+        certifications: JSON.stringify(certifications),
         socials: JSON.stringify(socials),
       },
     });

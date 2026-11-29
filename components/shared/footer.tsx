@@ -61,10 +61,6 @@ export async function Footer() {
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Elsewhere</p>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li className="flex items-center gap-2 text-muted-foreground">
-                <span className="size-1.5 rounded-full bg-brand" />
-                {settings.availability}
-              </li>
               <li className="text-muted-foreground">{settings.location}</li>
               <li>
                 <Link href="/privacy" className="text-muted-foreground transition-colors hover:text-foreground">

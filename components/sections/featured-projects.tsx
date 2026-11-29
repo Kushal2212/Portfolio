@@ -55,7 +55,7 @@ export function FeaturedProjects({
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.06}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-500 hover:border-brand/25">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-500 hover:border-aqua/25">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   {project.coverImage ? (
                     <Image

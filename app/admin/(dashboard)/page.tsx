@@ -147,7 +147,7 @@ export default async function AdminDashboardPage() {
           <div className="mt-4 grid gap-2">
             <Link
               href="/admin/blog/new"
-              className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-brand/40 hover:bg-muted/40"
+              className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-aqua/40 hover:bg-muted/40"
             >
               <span className="flex size-8 items-center justify-center rounded-lg bg-brand-strong/15 text-brand">
                 <PenLine className="size-3.5" />
@@ -160,7 +160,7 @@ export default async function AdminDashboardPage() {
             </Link>
             <Link
               href="/admin/media"
-              className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-brand/40 hover:bg-muted/40"
+              className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-aqua/40 hover:bg-muted/40"
             >
               <span className="flex size-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-500">
                 <Upload className="size-3.5" />
@@ -173,7 +173,7 @@ export default async function AdminDashboardPage() {
             </Link>
             <Link
               href="/admin/messages"
-              className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-brand/40 hover:bg-muted/40"
+              className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-aqua/40 hover:bg-muted/40"
             >
               <span className="flex size-8 items-center justify-center rounded-lg bg-sky-500/10 text-sky-500">
                 <Mail className="size-3.5" />

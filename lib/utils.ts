@@ -103,3 +103,24 @@ export function parseSocials(json?: string | null) {
     return [];
   }
 }
+
+export type Certification = { name: string; issuer: string; year: string };
+
+export function parseCertifications(json?: string | null): Certification[] {
+  if (!json) return [];
+  try {
+    const parsed: unknown = JSON.parse(json);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item): item is Record<string, unknown> => typeof item === "object" && item !== null)
+      .map((item) => ({
+        name: typeof item.name === "string" ? item.name.trim() : "",
+        issuer: typeof item.issuer === "string" ? item.issuer.trim() : "",
+        year: typeof item.year === "string" ? item.year.trim() : "",
+      }))
+      .filter((item) => item.name.length > 0)
+      .slice(0, 12);
+  } catch {
+    return [];
+  }
+}

@@ -689,7 +689,7 @@ export function PostEditor({
                     setMediaOpen(false);
                   }}
                   className={cn(
-                    "group relative aspect-[4/3] overflow-hidden rounded-lg border border-border transition-all hover:border-brand",
+                    "group relative aspect-[4/3] overflow-hidden rounded-lg border border-border transition-all hover:border-aqua",
                     coverImage === item.url && "ring-2 ring-brand",
                   )}
                 >

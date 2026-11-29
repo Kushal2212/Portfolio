@@ -23,7 +23,7 @@ export async function createInterestAction(formData: FormData): Promise<Result> 
         title: parsed.data.title,
         description: parsed.data.description,
         icon: parsed.data.icon || null,
-        order: (max._max.order ?? 0) + 1,
+        order: (max._max.order ?? -1) + 1,
       },
     });
     revalidatePath("/interests");

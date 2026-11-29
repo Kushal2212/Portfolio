@@ -19,12 +19,12 @@ export function StatCard({
   href?: string;
 }) {
   const content = (
-    <div className="group relative overflow-hidden rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:border-brand/30 hover:shadow-[0_14px_40px_-28px_rgba(0,0,0,0.4)]">
+    <div className="group relative overflow-hidden rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:border-aqua/30 hover:shadow-[0_14px_40px_-28px_rgba(0,0,0,0.4)]">
       <div className="flex items-start justify-between">
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {label}
         </p>
-        <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-brand-strong/15 group-hover:text-brand">
+        <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-aqua/15 group-hover:text-aqua">
           <Icon className="size-3.5" />
         </span>
       </div>
