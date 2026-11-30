@@ -473,7 +473,9 @@
 }
 
 @keyframes hero-name-rise {
-  to { transform: translateY(0); }
+  0% { transform: translateY(110%); }
+  72% { transform: translateY(-3%); }
+  100% { transform: translateY(0); }
 }
 
 /* ── Hero: rotating badge, command bar, dial and dashboard ───────── */
@@ -485,7 +487,9 @@
 }
 
 @keyframes hero-rise {
-  to { opacity: 1; transform: none; }
+  0% { opacity: 0; transform: translateY(14px); }
+  72% { opacity: 1; transform: translateY(-2px); }
+  100% { opacity: 1; transform: none; }
 }
 
 .hero-badge-cycle {
@@ -493,8 +497,9 @@
 }
 
 @keyframes hero-badge-cycle {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: none; }
+  0% { opacity: 0; transform: translateY(5px) scale(0.96); }
+  58% { opacity: 1; transform: translateY(-1px) scale(1.02); }
+  100% { opacity: 1; transform: none; }
 }
 
 .hero-dial {
@@ -511,7 +516,9 @@
 }
 
 @keyframes hero-dial-in {
-  to { opacity: 0.58; transform: translateX(-50%) scale(1); }
+  0% { opacity: 0; transform: translateX(-50%) scale(0.94); }
+  72% { opacity: 0.58; transform: translateX(-50%) scale(1.006); }
+  100% { opacity: 0.58; transform: translateX(-50%) scale(1); }
 }
 
 /* Frameless portrait — background removed, edges blended into the page. */
@@ -537,7 +544,9 @@
 }
 
 @keyframes hero-portrait-in {
-  to { opacity: 1; transform: none; }
+  0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+  72% { opacity: 1; transform: translateY(-3px) scale(1.008); }
+  100% { opacity: 1; transform: none; }
 }
 
 @media (min-width: 640px) {
@@ -615,12 +624,15 @@
 }
 
 @keyframes hero-dashboard-in {
-  to { opacity: 1; transform: none; }
+  0% { opacity: 0; transform: translateY(22px); }
+  72% { opacity: 1; transform: translateY(-4px); }
+  100% { opacity: 1; transform: none; }
 }
 
 @keyframes hero-dashboard-rise {
-  from { opacity: 0; transform: translate(-50%, 45%); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  0% { opacity: 0; transform: translate(-50%, 45%); }
+  72% { opacity: 1; transform: translate(-50%, -6px); }
+  100% { opacity: 1; transform: translate(-50%, 0); }
 }
 
 @media (min-width: 1024px) {
@@ -1016,4 +1028,159 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+}
+
+/* ── Motion principles ──────────────────────────────────────────────
+   squash & stretch → press/active
+   anticipation      → wind-up on hover
+   staging           → .motion-stage dims sibling cards
+   pose to pose      → 0 / 35 / 100 keyframe poses with overshoot
+   follow-through    → delayed .motion-follow icons + overshoot
+   slow in / slow out→ cubic-bezier timing
+   arcs              → .motion-arc icon paths
+   secondary action  → sibling dim, delayed arrow, theme icon spin
+   snappy timing     → 120–340ms instead of 500ms
+   exaggerated feedback → aqua halo on press
+─────────────────────────────────────────────────────────────────── */
+@keyframes motion-windup {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(1px) scale(0.975, 0.965); }
+  100% { transform: translateY(-2px) scale(1.015, 1.03); }
+}
+
+@keyframes motion-press {
+  0% { transform: translateY(-2px) scale(1.015, 1.03); }
+  55% { transform: translateY(1px) scale(1.055, 0.935); }
+  100% { transform: translateY(0) scale(0.97, 1); }
+}
+
+@keyframes motion-card-lift {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(2px) scale(0.992, 0.996); }
+  100% { transform: translateY(-5px) scale(1.012, 1.02); }
+}
+
+.motion-press {
+  transform-origin: 50% 85%;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    filter 140ms ease;
+}
+
+.motion-press:active {
+  animation: motion-press 120ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  transform: translateY(0) scale(0.95, 1.02);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--aqua) 20%, transparent);
+}
+
+.motion-card {
+  transform-origin: 50% 100%;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 320ms ease,
+    opacity 220ms ease,
+    filter 220ms ease;
+  will-change: transform;
+}
+
+.motion-card:active {
+  animation: none;
+  transform: translateY(-1px) scale(0.994, 1.006);
+}
+
+.motion-card img {
+  transition-duration: 650ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-follow {
+  transition: transform 260ms 45ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.motion-arc,
+.motion-arc-icon {
+  transform-origin: 50% 80%;
+  transition:
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-press:hover {
+    animation: motion-windup 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    transform: translateY(-2px) scale(1.015, 1.03);
+  }
+
+  .motion-card:hover {
+    animation: motion-card-lift 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    transform: translateY(-5px) scale(1.012, 1.02);
+    border-color: color-mix(in oklab, var(--aqua) 42%, var(--border));
+    box-shadow: 0 30px 64px -42px rgb(var(--shadow-color) / 0.6);
+  }
+
+  .motion-stage:has(.motion-card:hover) .motion-card:not(:hover) {
+    opacity: 0.58;
+    filter: saturate(0.72) contrast(0.96);
+    transform: scale(0.988);
+  }
+
+  .motion-card:hover .motion-follow {
+    transform: translate(2px, -2px);
+  }
+
+  .motion-arc:hover {
+    transform: translateY(-3px) rotate(-6deg) scale(1.04);
+  }
+
+  .theme-toggle:hover .motion-arc-icon {
+    transform: rotate(22deg) scale(1.08);
+  }
+
+  /* Active must follow :hover so a click overrides the wind-up. */
+  .motion-press:active {
+    animation: motion-press 120ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    transform: translateY(0) scale(0.95, 1.02);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--aqua) 20%, transparent);
+  }
+
+  .motion-card:active {
+    animation: none;
+    transform: translateY(-1px) scale(0.994, 1.006);
+    box-shadow: 0 18px 40px -34px rgb(var(--shadow-color) / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-press,
+  .motion-card,
+  .motion-follow,
+  .motion-arc,
+  .motion-arc-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .motion-press:hover,
+  .motion-press:active,
+  .motion-card:hover,
+  .motion-card:active,
+  .motion-arc:hover,
+  .theme-toggle:hover .motion-arc-icon,
+  .motion-card:hover .motion-follow {
+    transform: none !important;
+  }
+
+  .motion-stage:has(.motion-card:hover) .motion-card:not(:hover) {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
 }

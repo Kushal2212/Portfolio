@@ -12,7 +12,7 @@ export function BackToTop() {
       aria-label="Back to top"
     >
       Top
-      <ArrowUp className="size-3 transition-transform group-hover:-translate-y-0.5" />
+      <ArrowUp className="motion-follow size-3 transition-transform group-hover:-translate-y-0.5" />
     </button>
   );
 }

@@ -13,11 +13,11 @@ export function TrackGrid({
   className?: string;
 }) {
   return (
-    <div className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}>
+    <div className={cn("motion-stage grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}>
       {tracks.map((track) => (
         <article
           key={track.id}
-          className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-aqua/30 hover:shadow-[0_28px_60px_-40px_rgba(0,0,0,0.5)]"
+          className="motion-card group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-aqua/30 hover:shadow-[0_28px_60px_-40px_rgba(0,0,0,0.5)]"
         >
           <div className="relative aspect-square overflow-hidden border-b border-border">
             {track.coverUrl ? (
@@ -66,7 +66,7 @@ export function TrackGrid({
               {track.link ? (
                 <Button asChild variant="outline" size="sm" className="w-full rounded-full">
                   <a href={track.link} target="_blank" rel="noreferrer">
-                    Listen <ArrowUpRight className="size-3.5" />
+                    Listen <ArrowUpRight className="motion-follow size-3.5" />
                   </a>
                 </Button>
               ) : (

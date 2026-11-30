@@ -18,7 +18,7 @@ export function PostCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-aqua/30 hover:shadow-[0_28px_60px_-40px_rgba(0,0,0,0.5)]",
+        "motion-card group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-aqua/30 hover:shadow-[0_28px_60px_-40px_rgba(0,0,0,0.5)]",
         featured && "md:grid md:grid-cols-2",
         className,
       )}
@@ -80,7 +80,7 @@ export function PostCard({
         <div className="mt-auto flex items-center justify-between pt-5">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/70">
             Read article
-            <ArrowUpRight className="size-3.5 text-brand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="motion-follow size-3.5 text-brand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
       </div>

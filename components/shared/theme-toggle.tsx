@@ -22,10 +22,10 @@ export function ThemeToggle({ className }: { className?: string }) {
       size="icon-sm"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className={cn("rounded-full bg-transparent text-foreground hover:bg-muted hover:text-foreground", className)}
+      className={cn("theme-toggle rounded-full bg-transparent text-foreground hover:bg-muted hover:text-foreground", className)}
     >
       {mounted ? (
-        isDark ? <Sun className="size-4" /> : <Moon className="size-4" />
+        isDark ? <Sun className="motion-arc-icon size-4" /> : <Moon className="motion-arc-icon size-4" />
       ) : (
         <span className="size-4" />
       )}
