@@ -5,7 +5,6 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { CopyEmail } from "@/components/shared/copy-email";
 import { SocialLinks } from "@/components/shared/social-links";
 import { Reveal } from "@/components/aceternity/reveal";
-import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -50,9 +49,9 @@ export default async function ContactPage({
               </p>
             </div>
             <div className="flex flex-wrap gap-2 lg:justify-end">
-              <Badge variant="outline">
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Clock className="size-3" /> Usually a day or two
-              </Badge>
+              </span>
             </div>
           </div>
         </div>

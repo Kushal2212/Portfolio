@@ -4,10 +4,10 @@ import { Reveal } from "@/components/aceternity/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 
 const chipClass =
-  "rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/65";
+  "font-mono text-[9px] uppercase tracking-[0.16em] text-white/65";
 
 const creditClass =
-  "inline-flex max-w-[72%] items-center gap-1.5 truncate rounded-full border border-white/15 bg-black/30 px-2.5 py-1 text-[9px] text-white/65 backdrop-blur-sm transition-colors hover:text-white";
+  "inline-flex max-w-[72%] items-center gap-1.5 truncate text-[9px] text-white/65 drop-shadow transition-colors hover:text-white";
 
 function CricketMark() {
   return (
@@ -141,10 +141,10 @@ export function SportingAllegiances() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#061f17] via-[#061f17]/15 to-black/25" />
             <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 sm:p-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 drop-shadow">
                 <Trophy className="size-3 text-[#f0c45e]" /> Cricket
               </span>
-              <span className="rounded-full border border-white/10 bg-black/20 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 backdrop-blur-sm">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 drop-shadow">
                 RSA / 01
               </span>
             </div>
@@ -219,10 +219,10 @@ export function SportingAllegiances() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#08251a] via-[#08251a]/15 to-black/25" />
             <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 sm:p-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 drop-shadow">
                 <Goal className="size-3 text-[#ffdf00]" /> Football
               </span>
-              <span className="rounded-full border border-white/10 bg-black/20 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 backdrop-blur-sm">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 drop-shadow">
                 BRA / 02
               </span>
             </div>

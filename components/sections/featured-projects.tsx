@@ -4,7 +4,6 @@ import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/aceternity/reveal";
 import { CoverArt } from "@/components/shared/cover-art";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export type ProjectCard = {
@@ -71,14 +70,9 @@ export function FeaturedProjects({
                       className="size-full transition-transform duration-700 group-hover:scale-[1.02]"
                     />
                   )}
-                  <div className="absolute right-3 top-3">
-                    <Badge variant={project.status === "Open source" ? "violet" : "default"} className="backdrop-blur-md">
-                      {project.status}
-                    </Badge>
-                  </div>
                   <div className="absolute inset-x-3 bottom-3 flex items-end justify-between">
-                    <span className="rounded-full bg-black/30 px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest text-white/80 backdrop-blur-md">
-                      {project.year}
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-white/80 drop-shadow">
+                      {project.year} · {project.status}
                     </span>
                     {project.metric && (
                       <span className="text-right">
@@ -97,16 +91,9 @@ export function FeaturedProjects({
                     <span className="mt-1 font-mono text-[10px] text-muted-foreground">0{index + 1}</span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[10px] text-muted-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="mt-4 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                    {project.tags.join(" · ")}
+                  </p>
                   <div className="mt-auto flex items-center justify-between border-t border-border/70 pt-4">
                     <Link
                       href={`/contact?subject=${encodeURIComponent(`Question about ${project.name}`)}`}

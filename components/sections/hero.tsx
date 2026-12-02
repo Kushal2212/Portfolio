@@ -7,11 +7,9 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Download,
-  Lock,
   MapPin,
   MousePointer2,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { SocialLinks } from "@/components/shared/social-links";
 import type { Settings } from "@/lib/settings";
@@ -60,13 +58,6 @@ function useHeroReducedMotion() {
     () => false,
   );
 }
-
-const BADGE_MESSAGES = [
-  "Full-stack engineer",
-  "Next.js + Node.js",
-  "AI for agriculture",
-  "Madi, Sankhuwasabha",
-];
 
 const TYPING_PHRASES = [
   "a site that feels calm.",
@@ -276,37 +267,6 @@ function HeroName({ name, reduce }: { name: string; reduce: boolean }) {
   );
 }
 
-/** Rotating pill above the headline — a quiet version of the reference badge. */
-function RotatingBadge({ reduce }: { reduce: boolean }) {
-  const [index, setIndex] = React.useState(0);
-
-  React.useEffect(() => {
-    if (reduce) return;
-    const id = window.setInterval(
-      () => setIndex((value) => (value + 1) % BADGE_MESSAGES.length),
-      3_200,
-    );
-    return () => window.clearInterval(id);
-  }, [reduce]);
-
-  return (
-    <div
-      className="hero-rise inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-[11px] font-medium text-muted-foreground shadow-[0_1px_0_rgb(255_255_255/0.4)_inset,0_10px_30px_-24px_rgb(var(--shadow-color)/0.5)] backdrop-blur"
-      style={{ "--hero-delay": "0.05s" } as React.CSSProperties}
-    >
-      <Sparkles className="size-3.5 text-brand" aria-hidden="true" />
-      <span className="sr-only">Full-stack engineer based in Nepal</span>
-      <span
-        aria-hidden="true"
-        key={index}
-        className="hero-badge-cycle inline-block min-w-[12.5rem] text-center"
-      >
-        {BADGE_MESSAGES[index]}
-      </span>
-    </div>
-  );
-}
-
 /** Types, pauses, deletes and moves to the next phrase. */
 function useTypingSimulation(phrases: string[], reduce: boolean) {
   const [text, setText] = React.useState(phrases[0] ?? "");
@@ -477,27 +437,36 @@ function HeroPortrait({
  * edge.
  */
 function HeroDashboard({ settings }: { settings: Settings }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const reveal = () => node.classList.add("is-visible");
+
+    if (typeof IntersectionObserver === "undefined") {
+      reveal();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          reveal();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="hero-dashboard">
-      <div className="overflow-hidden rounded-2xl border border-border bg-card/95 shadow-[0_2px_4px_rgb(var(--shadow-color)/0.04),0_40px_90px_-60px_rgb(var(--shadow-color)/0.75)] backdrop-blur">
-        <div className="flex items-center gap-2 border-b border-border/70 bg-surface/60 px-3 py-2 sm:gap-3 sm:px-4">
-          <span className="flex shrink-0 gap-1.5" aria-hidden="true">
-            <span className="size-2 rounded-full bg-destructive/40" />
-            <span className="size-2 rounded-full bg-amber-400/50" />
-            <span className="size-2 rounded-full bg-brand/50" />
-          </span>
-
-          <span className="mx-auto flex min-w-0 items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-[9px] text-muted-foreground sm:text-[10px]">
-            <Lock className="size-2.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">kushal.dahal / workspace</span>
-          </span>
-
-          <span className="hidden shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground sm:flex">
-            <span className="size-1.5 rounded-full bg-brand" />
-            Local
-          </span>
-        </div>
-
+    <div ref={ref} className="hero-dashboard">
+      <div className="hero-dashboard-card overflow-hidden rounded-2xl border border-border bg-card/95 shadow-[0_2px_4px_rgb(var(--shadow-color)/0.04),0_40px_90px_-60px_rgb(var(--shadow-color)/0.75)] backdrop-blur">
         <div className="flex items-center gap-4 p-4 sm:p-5">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold sm:text-base">
@@ -506,10 +475,9 @@ function HeroDashboard({ settings }: { settings: Settings }) {
             <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-[13px]">
               {settings.title} · {settings.hometown}
             </p>
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-1 text-[10px] text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-brand" />
+            <p className="mt-2 text-[10px] text-muted-foreground">
               Building at AvyantaTech
-            </span>
+            </p>
           </div>
 
           <div className="ml-auto hidden shrink-0 text-right sm:block">
@@ -527,18 +495,9 @@ function HeroDashboard({ settings }: { settings: Settings }) {
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
               Toolbox
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {["Next.js", "React", "Node.js", "Python", "PostgreSQL", "Prisma"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-[11px] text-foreground/80"
-                  >
-                    {item}
-                  </span>
-                ),
-              )}
-            </div>
+            <p className="mt-3 text-[11px] leading-relaxed text-foreground/80">
+              {["Next.js", "React", "Node.js", "Python", "PostgreSQL", "Prisma"].join(" · ")}
+            </p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-border/70 bg-background/60 p-3">
@@ -588,7 +547,7 @@ export function Hero({ settings }: { settings: Settings }) {
   const reduce = useHeroReducedMotion();
 
   return (
-    <section className="relative overflow-hidden pb-10 pt-28 sm:pt-36 lg:pb-[500px] lg:pt-40">
+    <section className="relative overflow-hidden pb-10 pt-28 sm:pt-36 lg:min-h-[calc(100vh+15.5rem)] lg:pb-[22.5rem] lg:pt-40">
       <RadialDial />
       <HeroPortrait settings={settings} className="hero-portrait" src={settings.heroPortraitUrl} />
 
@@ -604,8 +563,6 @@ export function Hero({ settings }: { settings: Settings }) {
             className="hero-portrait-inline"
             src={settings.heroBustUrl}
           />
-          <RotatingBadge reduce={reduce} />
-
           <div className="mt-6">
             <HeroName name={settings.fullName} reduce={reduce} />
           </div>

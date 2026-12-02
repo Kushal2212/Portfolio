@@ -32,7 +32,7 @@ export function ContactCTA({ settings }: { settings: Settings }) {
                 <ArrowUpRight className="size-4" />
               </Link>
             </Button>
-            <Button asChild variant="ghost" size="lg" className="rounded-full text-muted-foreground">
+            <Button asChild variant="ghost" size="lg" className="rounded-full text-aqua-foreground">
               <a href={`mailto:${settings.email}`}>
                 <Mail className="size-4" /> {settings.email}
               </a>

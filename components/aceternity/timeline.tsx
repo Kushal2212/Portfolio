@@ -3,7 +3,6 @@
 import * as React from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import type { TimelineItem } from "@/lib/content";
 
 export function Timeline({ items }: { items: TimelineItem[] }) {
@@ -44,9 +43,14 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                 {item.period}
               </span>
-              <Badge variant={item.kind === "education" ? "violet" : "brand"}>
+              <span
+                className={cn(
+                  "font-mono text-[10px] uppercase tracking-[0.16em]",
+                  item.kind === "education" ? "text-violet-500" : "text-brand",
+                )}
+              >
                 {item.kind === "education" ? "Education" : "Work"}
-              </Badge>
+              </span>
             </div>
             <h3 className="mt-2 text-lg font-semibold tracking-tight md:text-xl">{item.title}</h3>
             <p className="text-sm text-muted-foreground">
@@ -55,16 +59,9 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               {item.description}
             </p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {item.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-border bg-muted/50 px-2.5 py-0.5 text-[11px] text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <p className="mt-4 text-[11px] text-muted-foreground">
+              {item.tags.join(" · ")}
+            </p>
           </motion.div>
         ))}
       </div>

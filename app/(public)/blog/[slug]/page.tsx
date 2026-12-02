@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
 import { getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { getSettings } from "@/lib/settings";
 import { absoluteUrl, formatDate } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CoverArt } from "@/components/shared/cover-art";
 import { Markdown, extractHeadings } from "@/components/blog/markdown";
@@ -88,13 +87,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </Link>
 
           <header className="mx-auto mt-8 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.16em]">
               {post.tags.map((tag) => (
-                <Link key={tag.id} href={`/blog?tag=${encodeURIComponent(tag.name)}`}>
-                  <Badge variant="brand">{tag.name}</Badge>
+                <Link
+                  key={tag.id}
+                  href={`/blog?tag=${encodeURIComponent(tag.name)}`}
+                  className="text-brand transition-colors hover:text-foreground"
+                >
+                  {tag.name}
                 </Link>
               ))}
-              {post.featured && <Badge variant="outline">Featured</Badge>}
+              {post.featured && <span className="text-muted-foreground">Featured</span>}
             </div>
 
             <h1 className="mt-5 text-[2.15rem] font-semibold leading-[1.06] tracking-[-0.04em] sm:text-5xl">
@@ -142,12 +145,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </TracingBeam>
 
               <div className="mt-14 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
                   {post.tags.map((tag) => (
-                    <Link key={tag.id} href={`/blog?tag=${encodeURIComponent(tag.name)}`}>
-                      <Badge variant="outline" className="hover:border-aqua/40 hover:text-foreground">
-                        #{tag.name}
-                      </Badge>
+                    <Link
+                      key={tag.id}
+                      href={`/blog?tag=${encodeURIComponent(tag.name)}`}
+                      className="transition-colors hover:text-foreground"
+                    >
+                      #{tag.name}
                     </Link>
                   ))}
                 </div>

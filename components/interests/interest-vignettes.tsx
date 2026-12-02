@@ -38,7 +38,7 @@ export function ScorecardVignette() {
       <WindowTop
         label="Match centre"
         right={
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-destructive/10 px-2 py-0.5 text-[9px] font-medium text-destructive">
+          <span className="inline-flex items-center gap-1.5 text-[9px] font-medium text-destructive">
             <span className="size-1.5 rounded-full bg-destructive motion-safe:animate-pulse-soft" />
             Live
           </span>

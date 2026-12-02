@@ -207,7 +207,7 @@ function PhotoButton({
               imageClassName,
             )}
           />
-          <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/85 backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/85 drop-shadow">
             <Play className="size-2.5 fill-current" /> Video
           </span>
         </>

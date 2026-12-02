@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { CoverArt } from "@/components/shared/cover-art";
-import { Badge } from "@/components/ui/badge";
 import { cn, formatDate } from "@/lib/utils";
 import type { PostCard as PostCardType } from "@/lib/posts";
 
@@ -40,13 +39,6 @@ export function PostCard({
         ) : (
           <CoverArt seed={post.slug} className="size-full transition-transform duration-700 group-hover:scale-[1.04]" />
         )}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {post.tags.slice(0, 2).map((tag) => (
-            <Badge key={tag.id} variant="default" className="border-white/10 bg-black/30 text-white backdrop-blur-md">
-              {tag.name}
-            </Badge>
-          ))}
-        </div>
       </Link>
 
       <div className={cn("flex flex-1 flex-col p-5", featured && "md:justify-center md:p-8")}>
@@ -74,6 +66,12 @@ export function PostCard({
         {post.excerpt && (
           <p className={cn("mt-2 text-sm leading-relaxed text-muted-foreground", featured ? "line-clamp-3 md:text-[0.95rem]" : "line-clamp-2")}>
             {post.excerpt}
+          </p>
+        )}
+
+        {post.tags.length > 0 && (
+          <p className="mt-3 text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
+            {post.tags.slice(0, 3).map((tag) => tag.name).join(" · ")}
           </p>
         )}
 

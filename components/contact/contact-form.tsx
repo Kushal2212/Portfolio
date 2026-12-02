@@ -96,7 +96,7 @@ export function ContactForm() {
             A few sentences is plenty. The form takes about a minute.
           </p>
         </div>
-        <span className="hidden rounded-full border border-border px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground sm:block">
+        <span className="hidden font-mono text-[9px] uppercase tracking-wider text-muted-foreground sm:block">
           * required
         </span>
       </div>

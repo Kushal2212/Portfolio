@@ -14,7 +14,6 @@ import { skillGroups, timeline } from "@/lib/content";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Timeline } from "@/components/aceternity/timeline";
 import { Reveal } from "@/components/aceternity/reveal";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SocialLinks } from "@/components/shared/social-links";
 import { pageMetadata } from "@/lib/seo";
@@ -209,13 +208,9 @@ export default async function AboutPage() {
                   <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                     {group.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {group.items.map((item) => (
-                      <Badge key={item} variant="outline">
-                        {item}
-                      </Badge>
-                    ))}
-                  </div>
+                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                    {group.items.join(" · ")}
+                  </p>
                 </div>
               </Reveal>
             ))}

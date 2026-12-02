@@ -36,7 +36,7 @@ export function TrackGrid({
               />
             )}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70" />
-            <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/30 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm">
+            <span className="absolute left-3 top-3 font-mono text-[9px] uppercase tracking-[0.16em] text-white/80 drop-shadow">
               {track.album ? "Album" : "Track"}
             </span>
           </div>

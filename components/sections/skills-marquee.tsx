@@ -16,7 +16,7 @@ export function SkillsMarquee() {
         {skills.map((skill) => (
           <div
             key={skill.name}
-            className="flex shrink-0 items-center gap-3 rounded-full border border-border bg-card px-4 py-2.5 text-sm text-foreground/85 transition-colors hover:border-aqua/30"
+            className="flex shrink-0 items-center gap-2.5 text-sm text-foreground/85"
           >
             <span className="size-1.5 rounded-full bg-brand/50" />
             {skill.name}

@@ -88,7 +88,7 @@ export default async function BlogPage({
               <Link
                 href="/blog"
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs transition-colors",
+                  "rounded-md border px-3 py-1.5 text-xs transition-colors",
                   !tag
                     ? "border-foreground bg-foreground text-background"
                     : "border-border bg-card text-muted-foreground hover:text-foreground",
@@ -101,7 +101,7 @@ export default async function BlogPage({
                   key={t.id}
                   href={buildQuery({ q, tag: t.name })}
                   className={cn(
-                    "rounded-full border px-3 py-1.5 text-xs transition-colors",
+                    "rounded-md border px-3 py-1.5 text-xs transition-colors",
                     tag === t.name
                       ? "border-foreground bg-foreground text-background"
                       : "border-border bg-card text-muted-foreground hover:text-foreground",
@@ -134,7 +134,7 @@ export default async function BlogPage({
           {showFeatured && featured && (
             <Reveal className="mb-12">
               <div className="mb-4 flex items-center gap-3">
-                <span className="rounded-full bg-brand-strong/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
                   Featured
                 </span>
                 <span className="h-px flex-1 bg-border" />
