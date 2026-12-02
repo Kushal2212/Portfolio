@@ -88,26 +88,16 @@ export default async function AboutPage() {
             </div>
 
             <Reveal className="relative mx-auto w-full max-w-sm lg:mx-0">
-              <div className="overflow-hidden rounded-[2rem] border border-border bg-card p-2.5 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.5)]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.55rem]">
-                  <Image
-                    src={settings.avatarUrl}
-                    alt={`${settings.fullName} portrait`}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 80vw, 380px"
-                    className="object-cover grayscale-[25%] transition-all duration-700 hover:grayscale-0"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/60">
-                      {settings.hometown}
-                    </p>
-                    <p className="mt-1 font-serif text-2xl">
-                      {settings.fullName}
-                    </p>
-                  </div>
-                </div>
+              <div className="about-portrait relative mx-auto aspect-square w-full max-w-[21rem] lg:max-w-[22rem]">
+                <Image
+                  src={settings.heroPortraitUrl}
+                  alt={`Portrait of ${settings.fullName}`}
+                  fill
+                  priority
+                  quality={90}
+                  sizes="(max-width: 1024px) 80vw, 22rem"
+                  className="object-contain"
+                />
               </div>
             </Reveal>
           </div>
