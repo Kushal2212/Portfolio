@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
+import { CursorSpotlight } from "@/components/aceternity/cursor-spotlight";
 import { getSettings } from "@/lib/settings";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default async function PublicLayout({ children }: { children: React.React
       >
         Skip to content
       </a>
+      <CursorSpotlight />
       <Navbar location={settings.hometown} name={settings.fullName} />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {children}
