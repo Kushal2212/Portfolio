@@ -24,10 +24,10 @@ export function Logo({ className, name = "Kushal Dahal" }: { className?: string;
   const last = parts.slice(1).join(" ");
   return (
     <Link href="/" className={cn("group flex items-center gap-2.5", className)} aria-label="Home">
-      <span className="relative flex size-8 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-500 group-hover:rotate-90">
-        <svg viewBox="0 0 24 24" className="size-4" fill="none" aria-hidden>
-          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
+      <span className="logo-mark relative flex size-8 items-center justify-center rounded-full transition-transform duration-500 group-hover:scale-105">
+        <span aria-hidden="true" className="logo-mark-text text-[11px] font-bold leading-none tracking-[-0.04em]">
+          KD
+        </span>
       </span>
       <span className="text-sm font-semibold tracking-tight">
         {first.toLowerCase()}

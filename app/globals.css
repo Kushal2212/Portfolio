@@ -27,6 +27,12 @@
   --surface: #e4f0f7;
   --glass: rgba(245, 250, 253, 0.72);
   --shadow-color: 10 58 82;
+  --logo-bg-1: #08293a;
+  --logo-bg-2: #0a4d68;
+  --logo-bg-3: #3b0764;
+  --logo-ink-1: #e8f4fa;
+  --logo-ink-2: #2fd3a0;
+  --logo-ink-3: #c4b5fd;
 }
 
 .dark {
@@ -50,6 +56,12 @@
   --surface: #0a1b24;
   --glass: rgba(12, 31, 42, 0.72);
   --shadow-color: 0 0 0;
+  --logo-bg-1: #e8f4fa;
+  --logo-bg-2: #d1fae5;
+  --logo-bg-3: #ede9fe;
+  --logo-ink-1: #08293a;
+  --logo-ink-2: #0a4d68;
+  --logo-ink-3: #6d28d9;
 }
 
 @theme inline {
@@ -124,6 +136,11 @@
 @keyframes spotlight {
   0% { opacity: 0; transform: translate(-72%, -62%) scale(0.6); }
   100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
+}
+
+@keyframes logo-ink {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @layer base {
@@ -213,6 +230,34 @@
 
   .brand-text {
     color: var(--brand);
+  }
+
+  .logo-mark {
+    background-image: linear-gradient(
+      135deg,
+      var(--logo-bg-1) 0%,
+      var(--logo-bg-2) 45%,
+      var(--logo-bg-3) 78%,
+      var(--logo-bg-1) 100%
+    );
+    background-size: 240% 240%;
+    animation: logo-ink 12s ease-in-out infinite;
+  }
+
+  .logo-mark-text {
+    background-image: linear-gradient(
+      110deg,
+      var(--logo-ink-1) 0%,
+      var(--logo-ink-2) 30%,
+      var(--logo-ink-3) 55%,
+      var(--logo-ink-1) 100%
+    );
+    background-size: 280% 280%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: logo-ink 9s ease-in-out infinite;
+    animation-delay: -3s;
   }
 
   .bg-grid {
