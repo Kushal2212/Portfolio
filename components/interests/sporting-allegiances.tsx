@@ -1,13 +1,8 @@
 import Image from "next/image";
-import { Camera, Flag, Goal, Trophy } from "lucide-react";
+import type { ReactNode } from "react";
+import { Camera, Flag, Goal, Trophy, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/aceternity/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-
-const chipClass =
-  "font-mono text-[9px] uppercase tracking-[0.16em] text-white/65";
-
-const creditClass =
-  "inline-flex max-w-[72%] items-center gap-1.5 truncate text-[9px] text-white/65 drop-shadow transition-colors hover:text-white";
 
 function CricketMark() {
   return (
@@ -105,9 +100,86 @@ function FootballMark() {
   );
 }
 
+type SportingTeam = {
+  key: string;
+  sport: string;
+  icon: LucideIcon;
+  code: string;
+  index: string;
+  name: string;
+  nickname: string;
+  nicknameClass: string;
+  description: string;
+  facts: { label: string; value: string }[];
+  image: string;
+  alt: string;
+  imageClass: string;
+  creditHref: string;
+  creditLabel: string;
+  creditTitle: string;
+  ribbon: string;
+  tint: string;
+  crest: ReactNode;
+};
+
+const teams: SportingTeam[] = [
+  {
+    key: "cricket",
+    sport: "Cricket",
+    icon: Trophy,
+    code: "RSA",
+    index: "01",
+    name: "South Africa",
+    nickname: "The Proteas",
+    nicknameClass: "text-[#f6d486]",
+    description:
+      "Fast bowlers, sharp fielding and a habit of making a quiet afternoon feel like the last over of a final. I will always check the score.",
+    facts: [
+      { label: "Format", value: "Test" },
+      { label: "Colours", value: "Green & gold" },
+      { label: "Board", value: "CSA" },
+    ],
+    image: "/images/sport/south-africa-cricket-team.webp",
+    alt: "The South Africa cricket team posing together on the field in 2008",
+    imageClass: "object-[center_35%]",
+    creditHref: "https://commons.wikimedia.org/wiki/File:South_African_Cricket_team_2008.jpg",
+    creditLabel: "PaddyBriggs · Public domain",
+    creditTitle: "Photo: PaddyBriggs via Wikimedia Commons (public domain)",
+    ribbon: "linear-gradient(90deg,#007a4d 0%,#ffb612 34%,#de3831 58%,#002395 80%,#ffffff 100%)",
+    tint: "radial-gradient(120% 95% at 100% 0%, rgba(255,182,18,0.42), transparent 58%)",
+    crest: <CricketMark />,
+  },
+  {
+    key: "football",
+    sport: "Football",
+    icon: Goal,
+    code: "BRA",
+    index: "02",
+    name: "Brazil",
+    nickname: "A Seleção",
+    nicknameClass: "text-[#ffe07a]",
+    description:
+      "Yellow shirts, impossible first touches and the belief that the next attack can change everything. Football is better when it looks like they are enjoying it.",
+    facts: [
+      { label: "Confed", value: "CONMEBOL" },
+      { label: "World Cups", value: "5" },
+      { label: "Colours", value: "Yellow & blue" },
+    ],
+    image: "/images/sport/brazil-football-team.webp",
+    alt: "The Brazil national football team lined up before a match in yellow and blue",
+    imageClass: "object-[center_30%]",
+    creditHref: "https://commons.wikimedia.org/wiki/File:Brazil_national_Team_,photos_by_Hanson.jpg",
+    creditLabel: "Hanson K Joseph · CC BY-SA 4.0",
+    creditTitle: "Photo: Hanson K Joseph via Wikimedia Commons (CC BY-SA 4.0)",
+    ribbon: "linear-gradient(90deg,#009c3b 0%,#ffdf00 40%,#002776 72%,#ffffff 100%)",
+    tint: "radial-gradient(120% 95% at 0% 0%, rgba(255,223,0,0.4), transparent 58%)",
+    crest: <FootballMark />,
+  },
+];
+
 export function SportingAllegiances() {
   return (
-    <div className="mt-20 border-t border-border pt-16">
+    <div id="sporting-loyalties" className="mt-20 scroll-mt-28 border-t border-border pt-16">
       <SectionHeading
         eyebrow="Sporting loyalties"
         title={
@@ -118,162 +190,108 @@ export function SportingAllegiances() {
         description="Cricket and football are the two tabs that stay open on match days. One is a long conversation; the other is a sudden argument. I follow both."
       />
 
-      <Reveal className="mt-10 grid gap-5 lg:grid-cols-2">
-        <article
-          className="group relative isolate flex flex-col overflow-hidden rounded-[2rem] border border-white/10 text-white shadow-[0_40px_90px_-70px_rgba(0,0,0,0.9)] transition-transform duration-500 hover:-translate-y-1 hover:border-white/25"
-          style={{
-            background:
-              "radial-gradient(120% 100% at 0% 0%, #0f5a39 0%, transparent 55%), radial-gradient(90% 80% at 100% 0%, #8a651c 0%, transparent 45%), linear-gradient(160deg, #061f17 0%, #0a2f22 55%, #051a13 100%)",
-          }}
-        >
-          <div
-            className="absolute inset-x-0 top-0 z-20 h-[3px]"
-            style={{ background: "linear-gradient(90deg,#007a4d,#ffb612,#de3831,#002395,#ffffff)" }}
-          />
+      <Reveal className="mt-10 grid items-stretch gap-5 lg:grid-cols-2">
+        {teams.map((team) => {
+          const SportIcon = team.icon;
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden">
-            <Image
-              src="/images/sport/south-africa-cricket-team.webp"
-              alt="The South Africa cricket team posing together on the field in 2008"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[center_35%] transition-transform duration-700 group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#061f17] via-[#061f17]/15 to-black/25" />
-            <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 sm:p-5">
-              <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 drop-shadow">
-                <Trophy className="size-3 text-[#f0c45e]" /> Cricket
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 drop-shadow">
-                RSA / 01
-              </span>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
-              <a
-                href="https://commons.wikimedia.org/wiki/File:South_African_Cricket_team_2008.jpg"
-                target="_blank"
-                rel="noreferrer"
-                className={creditClass}
-                title="Photo: PaddyBriggs via Wikimedia Commons (public domain)"
-              >
-                <Camera className="size-2.5 shrink-0" /> PaddyBriggs · Public domain
-              </a>
-              <div className="size-12 shrink-0 drop-shadow-lg sm:size-14">
-                <CricketMark />
+          return (
+            <article
+              key={team.key}
+              className="card-surface hover-lift group relative flex flex-col overflow-hidden rounded-[1.75rem]"
+            >
+              <div className="h-1.5 w-full" style={{ background: team.ribbon }} />
+
+              <div className="p-2.5 pb-0 sm:p-3 sm:pb-0">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[1.35rem] bg-muted">
+                  <Image
+                    src={team.image}
+                    alt={team.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className={`object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05] ${team.imageClass}`}
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-70 mix-blend-soft-light"
+                    style={{ background: team.tint }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(to_top,rgba(3,10,14,0.96)_0%,rgba(3,10,14,0.72)_26%,rgba(3,10,14,0.32)_56%,transparent_80%)]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent"
+                  />
+
+                  <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
+                      <SportIcon className="size-3" aria-hidden />
+                      {team.sport}
+                    </span>
+
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/30 p-2 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md transition-transform duration-500 ease-out group-hover:-rotate-6 sm:size-14">
+                      {team.crest}
+                    </span>
+                  </div>
+
+                  <div className="absolute inset-x-5 bottom-5 sm:bottom-6">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/70 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                      The team I follow
+                    </p>
+                    <h3 className="mt-1.5 text-[2rem] font-semibold leading-[0.95] tracking-[-0.035em] text-white sm:text-[2.6rem]">
+                      {team.name}
+                    </h3>
+                    <p className={`mt-1.5 font-serif text-xl italic sm:text-[1.4rem] ${team.nicknameClass}`}>
+                      {team.nickname}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
 
-          <span className="pointer-events-none absolute -bottom-12 right-4 select-none font-serif text-[10rem] leading-none text-white/[0.04]">
-            SA
-          </span>
+              <div className="flex flex-1 flex-col px-5 pb-6 pt-5 sm:px-6 sm:pb-7">
+                <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                  {team.description}
+                </p>
 
-          <div className="relative flex flex-1 flex-col p-7 sm:p-9">
-            <div className="max-w-md">
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/45">
-                The team I follow
-              </p>
-              <h3 className="mt-3 text-4xl font-semibold leading-none tracking-[-0.035em] sm:text-5xl">
-                South Africa
-              </h3>
-              <p className="mt-2 font-serif text-2xl italic text-[#f2cc74]">The Proteas</p>
-              <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-                Fast bowlers, sharp fielding and a habit of making a quiet afternoon feel like the
-                last over of a final. I will always check the score.
-              </p>
-            </div>
+                <div className="mt-auto pt-5">
+                  <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border/70">
+                    {team.facts.map((fact) => (
+                      <div key={fact.label} className="bg-card px-3 py-2.5">
+                        <dt className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground/80">
+                          {fact.label}
+                        </dt>
+                        <dd className="mt-1 truncate text-[12px] font-medium text-foreground">
+                          {fact.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
 
-            <div className="mt-auto pt-10">
-              <div className="flex flex-wrap gap-2">
-                <span className={chipClass}>Test cricket</span>
-                <span className={chipClass}>Proteas</span>
-                <span className={chipClass}>Green &amp; gold</span>
+                  <div className="pt-5">
+                    <div className="flex items-center justify-between gap-4 border-t border-border/70 pt-4">
+                      <a
+                        href={team.creditHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-w-0 items-center gap-1.5 truncate text-[10px] text-muted-foreground transition-colors hover:text-foreground"
+                        title={team.creditTitle}
+                      >
+                        <Camera className="size-3 shrink-0" aria-hidden />
+                        <span className="truncate">{team.creditLabel}</span>
+                      </a>
+                      <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                        <Flag className="size-3" aria-hidden />
+                        {team.code} · {team.index}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
-                <p className="text-[11px] text-white/45">Test cricket is the long conversation.</p>
-                <Flag className="size-3.5 shrink-0 text-white/30" aria-hidden />
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article
-          className="group relative isolate flex flex-col overflow-hidden rounded-[2rem] border border-white/10 text-white shadow-[0_40px_90px_-70px_rgba(0,0,0,0.9)] transition-transform duration-500 hover:-translate-y-1 hover:border-white/25"
-          style={{
-            background:
-              "radial-gradient(100% 90% at 100% 0%, #1a6b3a 0%, transparent 50%), radial-gradient(80% 80% at 0% 100%, #1f3f8f 0%, transparent 45%), linear-gradient(155deg, #08251a 0%, #0b3322 55%, #061c14 100%)",
-          }}
-        >
-          <div
-            className="absolute inset-x-0 top-0 z-20 h-[3px]"
-            style={{ background: "linear-gradient(90deg,#009c3b,#ffdf00,#002776,#ffffff)" }}
-          />
-
-          <div className="relative aspect-[16/10] w-full overflow-hidden">
-            <Image
-              src="/images/sport/brazil-football-team.webp"
-              alt="The Brazil national football team lined up before a match in yellow and blue"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#08251a] via-[#08251a]/15 to-black/25" />
-            <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 sm:p-5">
-              <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 drop-shadow">
-                <Goal className="size-3 text-[#ffdf00]" /> Football
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 drop-shadow">
-                BRA / 02
-              </span>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
-              <a
-                href="https://commons.wikimedia.org/wiki/File:Brazil_national_Team_,photos_by_Hanson.jpg"
-                target="_blank"
-                rel="noreferrer"
-                className={creditClass}
-                title="Photo: Hanson K Joseph via Wikimedia Commons (CC BY-SA 4.0)"
-              >
-                <Camera className="size-2.5 shrink-0" /> Hanson K Joseph · CC BY-SA 4.0
-              </a>
-              <div className="size-12 shrink-0 drop-shadow-lg sm:size-14">
-                <FootballMark />
-              </div>
-            </div>
-          </div>
-
-          <span className="pointer-events-none absolute -bottom-12 right-4 select-none font-serif text-[10rem] leading-none text-white/[0.04]">
-            BRA
-          </span>
-
-          <div className="relative flex flex-1 flex-col p-7 sm:p-9">
-            <div className="max-w-md">
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/45">
-                The team I follow
-              </p>
-              <h3 className="mt-3 text-4xl font-semibold leading-none tracking-[-0.035em] sm:text-5xl">
-                Brazil
-              </h3>
-              <p className="mt-2 font-serif text-2xl italic text-[#ffe27a]">A Seleção</p>
-              <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-                Yellow shirts, impossible first touches and the belief that the next attack can
-                change everything. Football is better when it looks like they are enjoying it.
-              </p>
-            </div>
-
-            <div className="mt-auto pt-10">
-              <div className="flex flex-wrap gap-2">
-                <span className={chipClass}>Seleção</span>
-                <span className={chipClass}>World Cup</span>
-                <span className={chipClass}>Joga bonito</span>
-              </div>
-              <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
-                <p className="text-[11px] text-white/45">Football is the sudden argument.</p>
-                <Flag className="size-3.5 shrink-0 text-white/30" aria-hidden />
-              </div>
-            </div>
-          </div>
-        </article>
+            </article>
+          );
+        })}
       </Reveal>
     </div>
   );
