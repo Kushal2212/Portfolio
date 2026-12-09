@@ -21,12 +21,8 @@ export function ScorecardPanel() {
   return (
     <div
       aria-hidden="true"
-      className="relative h-full w-full overflow-hidden bg-[linear-gradient(155deg,#0c4432_0%,#072a1e_48%,#041a13_100%)] text-white"
+      className="relative h-full w-full overflow-hidden bg-[#072a1e] text-white"
     >
-      <div className="absolute -right-20 -top-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(255,182,18,0.22),transparent_65%)]" />
-      <div className="absolute -bottom-24 -left-20 size-64 rounded-full bg-[radial-gradient(circle,rgba(0,122,77,0.38),transparent_68%)]" />
-      <div className="absolute inset-0 opacity-[0.09] [background-image:linear-gradient(rgba(255,255,255,0.55)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.55)_1px,transparent_1px)] [background-size:34px_34px]" />
-
       <div className="relative flex h-full flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/80">
