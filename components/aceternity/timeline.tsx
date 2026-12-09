@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { TimelineItem } from "@/lib/content";
 
