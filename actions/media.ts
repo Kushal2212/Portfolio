@@ -25,7 +25,7 @@ export async function updateMediaAction(
         ...(data.filename ? { filename: data.filename.slice(0, 160) } : {}),
       },
     });
-    revalidatePath("/admin/media");
+    revalidatePath("/control-room/media");
     revalidatePath("/photos");
     revalidatePath("/");
     return { ok: true };
@@ -56,7 +56,7 @@ export async function deleteMediaAction(ids: string[]): Promise<Result> {
       }
     }
 
-    revalidatePath("/admin/media");
+    revalidatePath("/control-room/media");
     revalidatePath("/photos");
     revalidatePath("/");
     return { ok: true };

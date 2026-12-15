@@ -27,7 +27,7 @@ export async function createInterestAction(formData: FormData): Promise<Result> 
       },
     });
     revalidatePath("/interests");
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     return { ok: true };
   } catch {
     return { error: "Could not add the interest." };
@@ -53,7 +53,7 @@ export async function updateInterestAction(id: string, formData: FormData): Prom
       },
     });
     revalidatePath("/interests");
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     return { ok: true };
   } catch {
     return { error: "Could not update the interest." };
@@ -65,7 +65,7 @@ export async function deleteInterestAction(id: string): Promise<Result> {
   try {
     await prisma.interest.delete({ where: { id } });
     revalidatePath("/interests");
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     return { ok: true };
   } catch {
     return { error: "Could not delete the interest." };
@@ -79,7 +79,7 @@ export async function reorderInterestsAction(ids: string[]): Promise<Result> {
       ids.map((id, index) => prisma.interest.update({ where: { id }, data: { order: index } })),
     );
     revalidatePath("/interests");
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     return { ok: true };
   } catch {
     return { error: "Could not reorder the interests." };

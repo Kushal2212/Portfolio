@@ -108,7 +108,7 @@ export async function updateSettingsAction(formData: FormData): Promise<Result> 
     revalidatePath("/contact");
     revalidatePath("/interests");
     revalidatePath("/photos");
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
 
     return { ok: true };
   } catch (error) {

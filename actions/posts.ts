@@ -27,8 +27,8 @@ function normalizeTags(tags: string[] = []) {
 function revalidatePost(slug?: string) {
   revalidatePath("/");
   revalidatePath("/blog");
-  revalidatePath("/admin/blog");
-  revalidatePath("/admin");
+  revalidatePath("/control-room/blog");
+  revalidatePath("/control-room");
   if (slug) revalidatePath(`/blog/${slug}`);
 }
 

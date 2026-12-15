@@ -235,7 +235,7 @@ export function PostsTable({
           </p>
           {posts.length === 0 ? (
             <Button asChild size="sm" className="mt-5 rounded-full">
-              <Link href="/admin/blog/new">
+              <Link href="/control-room/blog/new">
                 <Plus className="size-3.5" /> New post
               </Link>
             </Button>
@@ -291,7 +291,7 @@ export function PostsTable({
                     </button>
                   </td>
                   <td className="px-2 py-3">
-                    <Link href={`/admin/blog/${post.id}/edit`} className="group block max-w-[180px] sm:max-w-[260px] lg:max-w-[320px]">
+                    <Link href={`/control-room/blog/${post.id}/edit`} className="group block max-w-[180px] sm:max-w-[260px] lg:max-w-[320px]">
                       <span className="block truncate text-[13px] font-medium group-hover:text-aqua">
                         {post.featured && <span className="mr-1.5 text-brand">★</span>}
                         {post.title}
@@ -332,7 +332,7 @@ export function PostsTable({
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem asChild>
-                          <Link href={`/admin/blog/${post.id}/edit`}>
+                          <Link href={`/control-room/blog/${post.id}/edit`}>
                             <Pencil /> Edit
                           </Link>
                         </DropdownMenuItem>

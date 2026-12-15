@@ -30,7 +30,7 @@ function parseTestimonial(formData: FormData) {
 
 function revalidateTestimonials() {
   revalidatePath("/");
-  revalidatePath("/admin/testimonials");
+  revalidatePath("/control-room/testimonials");
 }
 
 export async function createTestimonialAction(formData: FormData): Promise<Result> {

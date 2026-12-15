@@ -75,7 +75,7 @@ function parseTrack(formData: FormData) {
 function revalidateMusic() {
   revalidatePath("/music");
   revalidatePath("/");
-  revalidatePath("/admin/music");
+  revalidatePath("/control-room/music");
 }
 
 export async function createTrackAction(formData: FormData): Promise<Result> {

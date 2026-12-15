@@ -9,13 +9,13 @@ export async function proxy(request: NextRequest) {
 
   // Let the login page decide using a database-backed check. Redirecting from
   // here on token alone can loop when the account has been deleted.
-  if (pathname === "/admin/login") {
+  if (pathname === "/control-room/login") {
     return NextResponse.next();
   }
 
   if (!isAdmin) {
-    const url = new URL("/admin/login", request.url);
-    if (pathname !== "/admin") url.searchParams.set("from", pathname);
+    const url = new URL("/control-room/login", request.url);
+    if (pathname !== "/control-room") url.searchParams.set("from", pathname);
     return NextResponse.redirect(url);
   }
 
@@ -23,5 +23,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/control-room/:path*"],
 };

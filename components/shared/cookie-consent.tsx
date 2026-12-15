@@ -10,7 +10,7 @@ const KEY = "kd-consent";
 export function CookieConsent() {
   const pathname = usePathname();
   const [visible, setVisible] = React.useState(false);
-  const isAdmin = pathname.startsWith("/admin");
+  const isAdmin = pathname.startsWith("/control-room");
 
   React.useEffect(() => {
     if (!localStorage.getItem(KEY)) {

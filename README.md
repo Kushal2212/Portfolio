@@ -24,7 +24,7 @@ npm run db:push   # create collections and indexes
 npm run dev
 ```
 
-Open <http://localhost:3000>. Sign in at `/admin/login` with the
+Open <http://localhost:3000>. Sign in at `/control-room/login` with the
 `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`. The owner account is created on
 the first successful sign-in while the user table is empty. Change the password
 from **Admin → Settings** afterwards.
@@ -88,7 +88,7 @@ database name before any query string, e.g.
 ### Admin panel
 
 - Credentials login with bcrypt, signed HTTP-only JWT session and rate limiting.
-- `proxy.ts` guards every `/admin/*` route (Next 16's replacement for middleware).
+- `proxy.ts` guards every `/control-room/*` route (Next 16's replacement for middleware).
 - Dashboard with visitor counts, traffic chart, top pages, devices, recent posts
   and inbox summary.
 - Blog manager: search, status/tag filters, sorting, bulk actions and delete
@@ -188,7 +188,7 @@ actions/           Server actions for auth, posts, media, messages, interests, s
 components/        UI kit, Aceternity-style effects, public sections, admin features
 lib/               Prisma, session, settings, posts, analytics, mail, rate limiting, Cloudinary
 prisma/            Schema and seed
-proxy.ts           Route protection for /admin/*
+proxy.ts           Route protection for /control-room/*
 ```
 
 - **Auth.** A small credentials flow instead of a full auth framework: bcrypt
@@ -265,7 +265,7 @@ throwaway preview.
 - **Health check:** point uptime monitoring at `GET /api/health`; it pings
   MongoDB and returns `503` when the database is unreachable.
 - **Headers:** production responses include HSTS, a content security policy,
-  `nosniff`, frame/referrer/permissions policies, and `noindex` on `/admin` and
+  `nosniff`, frame/referrer/permissions policies, and `noindex` on `/control-room` and
   `/api`. `poweredByHeader` is disabled.
 - **Audit:** run `npm audit` after dependency changes. Current transitive
   advisories are tracked; apply non-breaking updates with `npm audit fix` and

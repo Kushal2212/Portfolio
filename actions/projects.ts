@@ -53,7 +53,7 @@ function parseProject(formData: FormData) {
 
 function revalidateProjects() {
   revalidatePath("/");
-  revalidatePath("/admin/projects");
+  revalidatePath("/control-room/projects");
 }
 
 export async function createProjectAction(formData: FormData): Promise<Result> {

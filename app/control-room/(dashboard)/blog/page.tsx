@@ -25,7 +25,7 @@ export default async function AdminBlogPage() {
         description={`${posts.length} posts · ${published} published · ${posts.length - published} drafts & scheduled`}
       >
         <Button asChild size="sm" className="rounded-full">
-          <Link href="/admin/blog/new">
+          <Link href="/control-room/blog/new">
             <Plus className="size-3.5" /> New post
           </Link>
         </Button>

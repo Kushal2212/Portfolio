@@ -77,18 +77,18 @@ export async function loginAction(
       role: user.role,
     });
 
-    revalidatePath("/admin");
+    revalidatePath("/control-room");
   } catch (error) {
     console.error("login failed", error);
     return { error: "Could not sign in right now. Check the database connection." };
   }
 
-  redirect("/admin");
+  redirect("/control-room");
 }
 
 export async function logoutAction() {
   await destroySession();
-  redirect("/admin/login");
+  redirect("/control-room/login");
 }
 
 export async function changePasswordAction(

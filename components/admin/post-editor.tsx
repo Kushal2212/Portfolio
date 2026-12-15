@@ -278,7 +278,7 @@ export function PostEditor({
           ? "Scheduled for later."
           : "Draft saved.",
     );
-    router.push("/admin/blog");
+    router.push("/control-room/blog");
     router.refresh();
   }
 
@@ -289,7 +289,7 @@ export function PostEditor({
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Button asChild variant="ghost" size="icon-sm" className="rounded-full">
-            <Link href="/admin/blog" aria-label="Back to posts">
+            <Link href="/control-room/blog" aria-label="Back to posts">
               <ArrowLeft className="size-4" />
             </Link>
           </Button>
@@ -675,7 +675,7 @@ export function PostEditor({
             <div className="py-10 text-center">
               <p className="text-sm text-muted-foreground">Your media library is empty.</p>
               <Button asChild variant="outline" size="sm" className="mt-4 rounded-full">
-                <Link href="/admin/media">Upload images</Link>
+                <Link href="/control-room/media">Upload images</Link>
               </Button>
             </div>
           ) : (

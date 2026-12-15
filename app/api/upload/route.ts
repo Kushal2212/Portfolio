@@ -136,7 +136,7 @@ export async function POST(request: Request) {
       );
     }
 
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     return NextResponse.json({
       ok: true,
       url,
@@ -342,7 +342,7 @@ export async function POST(request: Request) {
 
   // Profile picture upload: stored as-is; no background removal, no hero changes.
   if (purpose === "avatar" && imageBuffer) {
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     revalidatePath("/");
     return NextResponse.json({ ok: true, url, avatarUrl: url });
   }
@@ -351,14 +351,14 @@ export async function POST(request: Request) {
   // already erased the background). No automatic background removal / cutout
   // generation. Saved as heroPortraitUrl.
   if (purpose === "hero" && imageBuffer) {
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     revalidatePath("/");
     return NextResponse.json({ ok: true, url, heroPortraitUrl: url });
   }
 
   // Mobile hero bust: saved exactly as uploaded, separate from the desktop hero.
   if (purpose === "heroBust" && imageBuffer) {
-    revalidatePath("/admin/settings");
+    revalidatePath("/control-room/settings");
     revalidatePath("/");
     return NextResponse.json({ ok: true, url, heroBustUrl: url });
   }
@@ -377,7 +377,7 @@ export async function POST(request: Request) {
     },
   });
 
-  revalidatePath("/admin/media");
+  revalidatePath("/control-room/media");
   if (media.published) {
     revalidatePath("/photos");
     revalidatePath("/");

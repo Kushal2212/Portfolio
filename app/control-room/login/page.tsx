@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function AdminLoginPage() {
   const [admin, settings] = await Promise.all([getAdminUser(), getSettings()]);
-  if (admin) redirect("/admin");
+  if (admin) redirect("/control-room");
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">

@@ -43,20 +43,20 @@ import {
 import { logoutAction } from "@/actions/auth";
 
 const nav = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard, group: "Workspace" },
-  { href: "/admin/blog", label: "Blog posts", icon: FileText, group: "Content" },
-  { href: "/admin/music", label: "Music", icon: Music2, group: "Content" },
-  { href: "/admin/projects", label: "Projects", icon: FolderKanban, group: "Content" },
+  { href: "/control-room", label: "Overview", icon: LayoutDashboard, group: "Workspace" },
+  { href: "/control-room/blog", label: "Blog posts", icon: FileText, group: "Content" },
+  { href: "/control-room/music", label: "Music", icon: Music2, group: "Content" },
+  { href: "/control-room/projects", label: "Projects", icon: FolderKanban, group: "Content" },
   {
-    href: "/admin/testimonials",
+    href: "/control-room/testimonials",
     label: "Testimonials",
     icon: MessageSquareQuote,
     group: "Content",
   },
-  { href: "/admin/media", label: "Photos & media", icon: Images, group: "Content" },
-  { href: "/admin/visitors", label: "Visitors", icon: Users, group: "Audience" },
-  { href: "/admin/messages", label: "Messages", icon: Mail, group: "Audience" },
-  { href: "/admin/settings", label: "Settings", icon: Settings, group: "System" },
+  { href: "/control-room/media", label: "Photos & media", icon: Images, group: "Content" },
+  { href: "/control-room/visitors", label: "Visitors", icon: Users, group: "Audience" },
+  { href: "/control-room/messages", label: "Messages", icon: Mail, group: "Audience" },
+  { href: "/control-room/settings", label: "Settings", icon: Settings, group: "System" },
 ];
 
 const COLLAPSE_KEY = "kd-admin-collapsed";
@@ -96,8 +96,8 @@ function NavList({
               .filter((item) => item.group === group)
               .map((item) => {
                 const active =
-                  item.href === "/admin"
-                    ? pathname === "/admin"
+                  item.href === "/control-room"
+                    ? pathname === "/control-room"
                     : pathname.startsWith(item.href);
                 const Icon = item.icon;
                 return (
@@ -116,7 +116,7 @@ function NavList({
                   >
                     <Icon className="size-4 shrink-0" />
                     {!collapsed && <span className="truncate">{item.label}</span>}
-                    {item.href === "/admin/messages" && unread > 0 && (
+                    {item.href === "/control-room/messages" && unread > 0 && (
                       <span
                         className={cn(
                           "ml-auto flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[9px] font-semibold",
@@ -187,7 +187,7 @@ export function AdminShell({
   }
 
   const pageTitle =
-    nav.find((item) => (item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href)))
+    nav.find((item) => (item.href === "/control-room" ? pathname === "/control-room" : pathname.startsWith(item.href)))
       ?.label ?? "Admin";
 
   return (
@@ -199,7 +199,7 @@ export function AdminShell({
         )}
       >
         <div className={cn("flex h-16 items-center gap-2.5 border-b border-border px-4", collapsed && "justify-center px-2")}>
-          <Link href="/admin" className="flex items-center gap-2.5">
+          <Link href="/control-room" className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background">
               <span className="font-serif text-sm italic">kd</span>
             </span>
@@ -251,7 +251,7 @@ export function AdminShell({
 
           <div className="ml-auto flex items-center gap-1.5">
             <Button asChild variant="outline" size="sm" className="hidden rounded-full sm:inline-flex">
-              <Link href="/admin/blog/new">
+              <Link href="/control-room/blog/new">
                 <Plus className="size-3.5" /> New post
               </Link>
             </Button>
@@ -285,7 +285,7 @@ export function AdminShell({
                 </div>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/admin/settings">
+                  <Link href="/control-room/settings">
                     <Settings /> Settings
                   </Link>
                 </DropdownMenuItem>

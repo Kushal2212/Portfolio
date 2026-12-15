@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   const path = (body.path || "/").slice(0, 300);
-  if (!path.startsWith("/") || path.startsWith("/admin") || path.startsWith("/api")) {
+  if (!path.startsWith("/") || path.startsWith("/control-room") || path.startsWith("/api")) {
     return new NextResponse(null, { status: 204 });
   }
 

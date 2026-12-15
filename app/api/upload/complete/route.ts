@@ -79,7 +79,7 @@ export async function POST(request: Request) {
     },
   });
 
-  revalidatePath("/admin/media");
+  revalidatePath("/control-room/media");
   if (media.published) {
     revalidatePath("/photos");
     revalidatePath("/");

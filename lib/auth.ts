@@ -79,7 +79,7 @@ export async function getAdminUser() {
 
 export async function requireAdmin(): Promise<SessionPayload> {
   const user = await getAdminUser();
-  if (!user) redirect("/admin/login");
+  if (!user) redirect("/control-room/login");
   return {
     sub: user.id,
     email: user.email,

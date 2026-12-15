@@ -52,7 +52,7 @@ export default async function AdminVisitorsPage({
           {ranges.map((range) => (
             <Link
               key={range.days}
-              href={`/admin/visitors?days=${range.days}`}
+              href={`/control-room/visitors?days=${range.days}`}
               className={cn(
                 "rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors",
                 days === range.days ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",

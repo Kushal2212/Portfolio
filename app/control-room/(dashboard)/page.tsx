@@ -76,7 +76,7 @@ export default async function AdminDashboardPage() {
           </Link>
         </Button>
         <Button asChild size="sm" className="rounded-full">
-          <Link href="/admin/blog/new">
+          <Link href="/control-room/blog/new">
             <Plus className="size-3.5" /> New post
           </Link>
         </Button>
@@ -88,28 +88,28 @@ export default async function AdminDashboardPage() {
           value={data.visitors.today.toLocaleString()}
           hint={`${data.visitors.week.toLocaleString()} this week`}
           icon={Users}
-          href="/admin/visitors"
+          href="/control-room/visitors"
         />
         <StatCard
           label="Unique · 30 days"
           value={data.visitors.uniqueMonth.toLocaleString()}
           hint={`${data.visitors.month.toLocaleString()} page views`}
           icon={Eye}
-          href="/admin/visitors"
+          href="/control-room/visitors"
         />
         <StatCard
           label="Published posts"
           value={data.posts.published}
           hint={`${data.posts.total - data.posts.published} drafts & scheduled`}
           icon={FileText}
-          href="/admin/blog"
+          href="/control-room/blog"
         />
         <StatCard
           label="Unread messages"
           value={data.messages.unread}
           hint={`${data.messages.total} total enquiries`}
           icon={Mail}
-          href="/admin/messages"
+          href="/control-room/messages"
         />
       </div>
 
@@ -135,7 +135,7 @@ export default async function AdminDashboardPage() {
               <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
               {data.active} active in the last 30 minutes
             </span>
-            <Link href="/admin/visitors" className="inline-flex items-center gap-1 hover:text-foreground">
+            <Link href="/control-room/visitors" className="inline-flex items-center gap-1 hover:text-foreground">
               Full analytics <ArrowRight className="size-3" />
             </Link>
           </div>
@@ -146,7 +146,7 @@ export default async function AdminDashboardPage() {
           <p className="mt-0.5 text-[11px] text-muted-foreground">The things you reach for most.</p>
           <div className="mt-4 grid gap-2">
             <Link
-              href="/admin/blog/new"
+              href="/control-room/blog/new"
               className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-aqua/40 hover:bg-muted/40"
             >
               <span className="flex size-8 items-center justify-center rounded-lg bg-brand-strong/15 text-brand">
@@ -159,7 +159,7 @@ export default async function AdminDashboardPage() {
               <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/admin/media"
+              href="/control-room/media"
               className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-aqua/40 hover:bg-muted/40"
             >
               <span className="flex size-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-500">
@@ -172,7 +172,7 @@ export default async function AdminDashboardPage() {
               <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/admin/messages"
+              href="/control-room/messages"
               className="group flex items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:border-aqua/40 hover:bg-muted/40"
             >
               <span className="flex size-8 items-center justify-center rounded-lg bg-sky-500/10 text-sky-500">
@@ -200,7 +200,7 @@ export default async function AdminDashboardPage() {
         <div className="rounded-xl border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
             <p className="text-sm font-semibold">Recent messages</p>
-            <Link href="/admin/messages" className="text-[10px] text-muted-foreground hover:text-foreground">
+            <Link href="/control-room/messages" className="text-[10px] text-muted-foreground hover:text-foreground">
               View all
             </Link>
           </div>
@@ -211,7 +211,7 @@ export default async function AdminDashboardPage() {
               {data.recentMessages.map((message) => (
                 <Link
                   key={message.id}
-                  href="/admin/messages"
+                  href="/control-room/messages"
                   className="flex items-start gap-3 px-5 py-3 transition-colors hover:bg-muted/30"
                 >
                   <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-[9px] font-semibold uppercase">
@@ -238,7 +238,7 @@ export default async function AdminDashboardPage() {
         <div className="rounded-xl border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
             <p className="text-sm font-semibold">Recent posts</p>
-            <Link href="/admin/blog" className="text-[10px] text-muted-foreground hover:text-foreground">
+            <Link href="/control-room/blog" className="text-[10px] text-muted-foreground hover:text-foreground">
               Manage posts
             </Link>
           </div>
@@ -249,7 +249,7 @@ export default async function AdminDashboardPage() {
               {data.recentPosts.map((post) => (
                 <Link
                   key={post.id}
-                  href={`/admin/blog/${post.id}/edit`}
+                  href={`/control-room/blog/${post.id}/edit`}
                   className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-muted/30"
                 >
                   <span className="min-w-0 flex-1">
@@ -312,7 +312,7 @@ export default async function AdminDashboardPage() {
             })}
           </div>
           <Link
-            href="/admin/visitors"
+            href="/control-room/visitors"
             className="mt-5 inline-flex items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground"
           >
             See all sources <ArrowRight className="size-3" />
