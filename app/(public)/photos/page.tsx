@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Camera, MapPin } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getSettings } from "@/lib/settings";
-import { PhotoGallery, type GalleryPhoto } from "@/components/gallery/photo-gallery";
+import { PhotoCarousel, type GalleryPhoto } from "@/components/gallery/photo-carousel";
 import { Reveal } from "@/components/aceternity/reveal";
 import { pageMetadata } from "@/lib/seo";
 
@@ -71,13 +71,13 @@ export default async function PhotosPage() {
         </div>
       </section>
 
+      <section className="pb-6">
+        <PhotoCarousel photos={photos} />
+      </section>
+
       <section className="pb-24">
         <div className="container-page">
-          <Reveal>
-            <PhotoGallery photos={photos} />
-          </Reveal>
-
-          <Reveal className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <Reveal className="flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>New frames go up when I remember to take the card out of the camera.</p>
             <p className="font-mono uppercase tracking-[0.16em]">
               Photographs by {settings.fullName}
