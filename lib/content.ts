@@ -8,13 +8,43 @@ export const siteConfig = {
   locale: "en_US",
 };
 
-export const navLinks = [
+export type NavLink = { label: string; href: string };
+
+export type NavGroup = NavLink & {
+  children: (NavLink & { description: string })[];
+};
+
+export type NavItem = NavLink | NavGroup;
+
+/** Primary navigation. Items with `children` render as a dropdown. */
+export const navMenu: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
+  {
+    label: "Explore",
+    href: "/interests",
+    children: [
+      { label: "Interests", href: "/interests", description: "Cricket, football and side projects" },
+      { label: "Music", href: "/music", description: "Albums and tracks on repeat" },
+      { label: "Photos", href: "/photos", description: "Streets, hills and ordinary days" },
+      { label: "Play", href: "/play", description: "Two small browser games" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
+];
+
+/** Flat list used by the footer. */
+export const footerLinks: NavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
   { label: "Interests", href: "/interests" },
   { label: "Music", href: "/music" },
-  { label: "Blog", href: "/blog" },
   { label: "Photos", href: "/photos" },
+  { label: "Arcade", href: "/play" },
   { label: "Contact", href: "/contact" },
 ];
 

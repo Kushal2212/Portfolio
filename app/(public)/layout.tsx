@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
 import { CursorSpotlight } from "@/components/aceternity/cursor-spotlight";
+import { PageTransition } from "@/components/shared/page-transition";
 import { getSettings } from "@/lib/settings";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -17,9 +18,10 @@ export default async function PublicLayout({ children }: { children: React.React
       <CursorSpotlight />
       <Navbar location={settings.hometown} name={settings.fullName} />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
       <Footer />
+      <div aria-hidden="true" className="page-sweep" />
     </>
   );
 }

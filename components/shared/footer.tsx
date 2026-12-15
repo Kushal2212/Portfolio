@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { navLinks } from "@/lib/content";
+import { footerLinks } from "@/lib/content";
 import { getSettings } from "@/lib/settings";
 import { SocialLinks } from "@/components/shared/social-links";
 import { BackToTop } from "@/components/shared/back-to-top";
@@ -35,7 +35,7 @@ export async function Footer() {
           <nav aria-label="Footer navigation">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Explore</p>
             <ul className="mt-4 space-y-2.5">
-              {navLinks.map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -46,15 +46,6 @@ export async function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/play"
-                  className="group inline-flex items-center gap-1.5 text-sm text-foreground/80 transition-colors hover:text-brand"
-                >
-                  Arcade
-                  <ArrowUpRight className="size-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                </Link>
-              </li>
             </ul>
           </nav>
 

@@ -1235,3 +1235,102 @@
     transform: none !important;
   }
 }
+
+/* Page transitions ---------------------------------------------------------
+   Every public route is wrapped in <ViewTransition> from React. The old page
+   fades out, a soft dark band sweeps across the viewport, then the new page
+   fades in. The sweep is a named, fixed element captured by the browser's
+   View Transitions API, so it moves above the page snapshots while the swap
+   happens underneath it. */
+.page-sweep {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -40vw;
+  width: 180vw;
+  z-index: 80;
+  pointer-events: none;
+  transform: translateX(-100%);
+  view-transition-name: page-sweep;
+  background: linear-gradient(
+    96deg,
+    rgba(4, 7, 11, 0) 0%,
+    rgba(4, 7, 11, 0.4) 7%,
+    rgba(4, 7, 11, 0.92) 14%,
+    #04070b 20%,
+    #04070b 80%,
+    rgba(4, 7, 11, 0.92) 86%,
+    rgba(4, 7, 11, 0.4) 93%,
+    rgba(4, 7, 11, 0) 100%
+  );
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(page-sweep) {
+  z-index: 100;
+  animation: page-sweep-move 680ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+::view-transition-old(page-sweep),
+::view-transition-new(page-sweep) {
+  animation: none;
+  opacity: 1;
+}
+
+::view-transition-old(.page-exit) {
+  animation: page-fade-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: page-fade-in 380ms cubic-bezier(0, 0, 0.2, 1) 260ms both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-sweep-move {
+  0% {
+    transform: translateX(-100%);
+  }
+  40%,
+  60% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-sweep {
+    display: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+@media print {
+  .page-sweep {
+    display: none;
+  }
+}
