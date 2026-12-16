@@ -78,9 +78,11 @@ export default async function CreditsPage() {
       <section>
         <h2>3. Icons</h2>
         <p>
-          Interface icons come from <strong>Lucide</strong>, used under the ISC licence. Some custom
+          Interface icons come from <strong>Lucide</strong>, used under the ISC licence. Tech-stack
+          brand marks come from <strong>Simple Icons</strong>, used under CC0 1.0. Some custom
           SVG artwork — including the cricket and football marks on the{" "}
-          <Link href="/interests">Interests</Link> page — was drawn for this site.
+          <Link href="/interests">Interests</Link> page — was drawn for this site. Brand names and
+          logos remain trademarks of their owners and are used only to identify the tools.
         </p>
       </section>
 

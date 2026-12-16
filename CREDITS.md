@@ -20,8 +20,10 @@ third-party font CDN.
 
 ## Icons
 
-Interface icons: [Lucide](https://lucide.dev), ISC licence. Custom SVG marks for
-the cricket and football cards were drawn for this site.
+Interface icons: [Lucide](https://lucide.dev), ISC licence. Tech-stack brand
+marks: [Simple Icons](https://simpleicons.org), CC0 1.0. Custom SVG marks for
+the cricket and football cards were drawn for this site. Brand names and logos
+remain trademarks of their owners and are used only to identify the tools.
 
 ## Photography
 
