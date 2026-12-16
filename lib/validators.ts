@@ -19,12 +19,25 @@ export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please tell me your name").max(80),
   email: z.email("Enter a valid email address").max(160),
   subject: z.string().trim().max(140).optional().or(z.literal("")),
-  phone: z.string().trim().max(40).optional().or(z.literal("")),
+  phone: z
+    .string()
+    .trim()
+    .max(40, "That phone number is too long")
+    .optional()
+    .refine(
+      (value) =>
+        !value ||
+        (value.replace(/\D/g, "").length >= 7 && /^[+()\d\s.-]+$/.test(value)),
+      "Enter a valid phone number, or leave it blank",
+    ),
   message: z
     .string()
     .trim()
     .min(10, "A little more detail helps. At least 10 characters")
     .max(5000, "That's a bit long. Keep it under 5000 characters"),
+  consent: z
+    .boolean()
+    .refine((value) => value === true, "Please confirm you have read the privacy policy"),
   company: z.string().max(200).optional().or(z.literal("")), // honeypot
 });
 

@@ -58,7 +58,7 @@ export function PostCard({
             featured ? "text-2xl md:text-3xl" : "text-lg",
           )}
         >
-          <Link href={`/blog/${post.slug}`} className="transition-colors group-hover:text-aqua">
+          <Link href={`/blog/${post.slug}`} className="transition-colors group-hover:text-brand">
             {post.title}
           </Link>
         </h3>
@@ -70,7 +70,7 @@ export function PostCard({
         )}
 
         {post.tags.length > 0 && (
-          <p className="mt-3 text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
+          <p className="mt-3 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
             {post.tags.slice(0, 3).map((tag) => tag.name).join(" · ")}
           </p>
         )}

@@ -87,7 +87,7 @@ function NavList({
       {groups.map((group) => (
         <div key={group}>
           {!collapsed && (
-            <p className="mb-1.5 px-2.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">
+            <p className="mb-1.5 px-2.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {group}
             </p>
           )}
@@ -245,7 +245,7 @@ export function AdminShell({
 
           <div className="hidden items-center gap-2 text-xs text-muted-foreground md:flex">
             <span>Admin</span>
-            <span className="text-border">/</span>
+            <span className="text-muted-foreground">/</span>
             <span className="font-medium text-foreground">{pageTitle}</span>
           </div>
 

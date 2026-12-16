@@ -24,14 +24,13 @@ export async function GET(request: Request) {
   const days = Math.min(365, Math.max(1, Number(url.searchParams.get("days")) || 30));
 
   const visits = await getVisitsForExport(days);
-  const header = ["timestamp", "path", "referrer", "country", "city", "device", "browser", "os", "visitor_id"];
+  const header = ["timestamp", "path", "referrer", "country", "device", "browser", "os", "visitor_id"];
   const rows = visits.map((visit) =>
     [
       visit.createdAt.toISOString(),
       visit.path,
       visit.referrer,
       visit.country,
-      visit.city,
       visit.device,
       visit.browser,
       visit.os,

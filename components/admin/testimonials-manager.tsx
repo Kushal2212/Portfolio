@@ -48,10 +48,10 @@ type Testimonial = {
 
 export function TestimonialsManager({
   testimonials,
-  usingFallback,
+  isEmpty,
 }: {
   testimonials: Testimonial[];
-  usingFallback: boolean;
+  isEmpty: boolean;
 }) {
   const router = useRouter();
   const [adding, setAdding] = React.useState(false);
@@ -158,16 +158,16 @@ export function TestimonialsManager({
         </Button>
       </div>
 
-      {usingFallback && (
+      {isEmpty && (
         <div className="flex items-start gap-3 rounded-xl border border-dashed border-brand/40 bg-brand-strong/[0.06] p-4">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-strong/20 text-brand">
             <MessageSquareQuote className="size-4" />
           </span>
           <div>
-            <p className="text-xs font-medium">The home page is showing the built-in examples</p>
+            <p className="text-xs font-medium">The testimonials section is hidden</p>
             <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-              Add your first testimonial here and the three sample quotes will be replaced.
-              Hidden entries stay in this list but never appear publicly.
+              Publish a real quote from a client or collaborator, with their permission, to show it
+              on the home page. Hidden entries stay in this list but never appear publicly.
             </p>
           </div>
         </div>
@@ -297,8 +297,9 @@ export function TestimonialsManager({
                 maxLength={600}
                 required
               />
-              <p className="text-[10px] text-muted-foreground">
-                Keep it short. Quotes work best at two or three sentences.
+              <p className="text-[10px] leading-relaxed text-muted-foreground">
+                Only publish a quote you have permission to use, from a real person. Do not invent
+                names, roles or results. Keep it to two or three sentences.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">

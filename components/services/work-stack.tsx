@@ -111,7 +111,7 @@ function WorkCardFace({
         <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white/80">
           {item.kind}
         </span>
-        <span className="font-mono text-[10px] tabular-nums tracking-[0.12em] text-white/45">
+        <span className="font-mono text-[10px] tabular-nums tracking-[0.12em] text-white/70">
           0{index + 1} / 0{total}
         </span>
       </div>
@@ -123,7 +123,7 @@ function WorkCardFace({
         <p className="mt-3 text-sm leading-relaxed text-white/70">{item.description}</p>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/70">
             {item.tags.join(" · ")}
           </p>
           <Link

@@ -39,7 +39,7 @@ export function ContactCTA({ settings }: { settings: Settings }) {
             </Button>
           </div>
 
-          <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">
+          <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
             {settings.hometown} · working remotely · usually online by 9am
           </p>
         </Reveal>

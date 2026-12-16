@@ -55,7 +55,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
             </div>
             <h3 className="mt-2 text-lg font-semibold tracking-tight md:text-xl">{item.title}</h3>
             <p className="text-sm text-muted-foreground">
-              {item.org} <span className="text-border">/</span> {item.location}
+              {item.org} <span className="text-muted-foreground">/</span> {item.location}
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               {item.description}

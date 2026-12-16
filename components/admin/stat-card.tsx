@@ -24,7 +24,7 @@ export function StatCard({
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {label}
         </p>
-        <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-aqua/15 group-hover:text-aqua">
+        <span className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-aqua/15 group-hover:text-brand">
           <Icon className="size-3.5" />
         </span>
       </div>

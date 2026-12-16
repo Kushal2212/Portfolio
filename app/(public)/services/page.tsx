@@ -35,7 +35,7 @@ import { Card } from "@/components/ui/card";
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Websites, web apps, APIs and AI features built end to end by Kushal Dahal, a full-stack engineer in Nepal. Clear scope, fixed pricing and a clean handover.",
+    "Websites, web apps, APIs and AI features built end to end by Kushal Dahal, a full-stack engineer in Nepal. Clear scope, a fixed quote for the agreed work and a clean handover.",
   path: "/services",
   imageTitle: "Services",
 });
@@ -151,7 +151,7 @@ const steps = [
   {
     title: "Shape",
     icon: Compass,
-    body: "I turn the brief into a sitemap, a scope and a fixed price. You know exactly what is being built before work starts.",
+    body: "I turn the brief into a sitemap, a scope and a fixed quote for that scope. You know exactly what is being built before work starts.",
   },
   {
     title: "Build",
@@ -174,7 +174,7 @@ const principles = [
   {
     title: "Scope before invoices",
     icon: FileCheck2,
-    body: "A written scope, fixed price and timeline before anything starts. No hourly surprises.",
+    body: "A written scope, a fixed quote for that scope and a timeline before anything starts. No hourly surprises.",
   },
   {
     title: "Built to hand over",
@@ -193,7 +193,7 @@ const engagements = [
     title: "Project",
     badge: "Most common",
     description:
-      "A defined outcome with a fixed scope and price — from first sketch to launch.",
+      "A defined outcome with an agreed scope and a fixed quote — from first sketch to launch.",
     includes: [
       "Discovery and written scope",
       "Design, build and launch",
@@ -213,7 +213,7 @@ const engagements = [
       "Shipped, tested changes",
     ],
     bestFor: "A stubborn bug, a new feature, or a stalled redesign",
-    meta: "Fixed weekly rate",
+    meta: "Rate agreed in writing",
   },
   {
     title: "Care",
@@ -226,7 +226,7 @@ const engagements = [
       "No long contract",
     ],
     bestFor: "Teams without a full-time developer",
-    meta: "Monthly, cancel anytime",
+    meta: "Monthly, no long contract",
   },
 ];
 
@@ -257,7 +257,7 @@ const faqs = [
   {
     question: "What does a project cost?",
     answer:
-      "Every project is quoted after a short call. You get a fixed price and a written scope before anything starts, so there are no hourly surprises. If your budget has a ceiling, tell me early — I will be honest about whether it is a fit.",
+      "Every project is quoted after a short call. You get a written scope and a fixed quote for that scope before anything starts, so there are no hourly surprises. If your budget has a ceiling, tell me early — I will be honest about whether it is a fit.",
   },
   {
     question: "How long will it take?",
@@ -303,7 +303,7 @@ function serviceSchema(settings: Awaited<ReturnType<typeof getSettings>>) {
     "@type": "ProfessionalService",
     name: `${settings.fullName} — Services`,
     description:
-      "Websites, web apps, APIs and AI features built end to end. Clear scope, fixed pricing and a clean handover.",
+      "Websites, web apps, APIs and AI features built end to end. Clear scope, a fixed quote for the agreed work and a clean handover.",
     url: absoluteUrl("/services"),
     email: `mailto:${settings.email}`,
     areaServed: "Worldwide",
@@ -410,10 +410,10 @@ export default async function ServicesPage() {
                 <div className="border-b border-border p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                      Available for select projects
+                      Open to select projects
                     </span>
-                    <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground/70">
-                      2026
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground">
+                      {new Date().getFullYear()}
                     </span>
                   </div>
                   <p className="mt-5 text-xl leading-snug tracking-tight">
@@ -505,19 +505,19 @@ export default async function ServicesPage() {
           <Reveal delay={0.05} className="mt-6">
             <div className="grid gap-6 rounded-2xl bg-[#08293a] p-6 text-white ring-1 ring-white/10 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
+                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/70">
                   Every build includes
                 </p>
                 <p className="mt-3 max-w-sm font-serif text-2xl leading-snug text-white/90">
                   The goal is a site you can run without me.
                 </p>
-                <p className="mt-3 font-mono text-[8px] uppercase tracking-[0.16em] text-white/35">
+                <p className="mt-3 font-mono text-[8px] uppercase tracking-[0.16em] text-white/70">
                   No templates · no hand-off gaps
                 </p>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {[
-                  "A written scope and a fixed price",
+                  "A written scope and a fixed quote",
                   "Responsive design, not a template",
                   "Accessible, semantic markup",
                   "A handover you can actually use",
@@ -552,7 +552,7 @@ export default async function ServicesPage() {
               <Reveal key={step.title} delay={index * 0.06} className="h-full">
                 <div className="flex h-full flex-col border-t border-border pt-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-serif text-3xl leading-none text-muted-foreground/35">
+                    <span className="font-serif text-3xl leading-none text-muted-foreground">
                       0{index + 1}
                     </span>
                     <step.icon className="size-4 text-brand" aria-hidden />
@@ -638,7 +638,7 @@ export default async function ServicesPage() {
                 Ways to <span className="font-serif font-normal">work together</span>.
               </>
             }
-            description="Every engagement is quoted after a short call. You get a written scope, a fixed price and a timeline before any work begins."
+            description="Every engagement is quoted after a short call. You get a written scope, a fixed quote for that scope and a timeline before any work begins."
           />
 
           <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-0">

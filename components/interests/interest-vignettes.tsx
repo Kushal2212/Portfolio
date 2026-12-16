@@ -29,22 +29,22 @@ export function ScorecardPanel() {
             <span className="size-1.5 rounded-full bg-[#ffb612] motion-safe:animate-pulse-soft" />
             Live · Test
           </span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
+          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/70">
             Day 3 · Session 2
           </span>
         </div>
 
         <div className="mt-4 flex items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/70">
               South Africa
             </p>
             <p className="mt-1 font-serif text-[3.15rem] leading-none tabular-nums sm:text-[3.4rem]">
-              214<span className="text-2xl text-white/45">/4</span>
+              214<span className="text-2xl text-white/70">/4</span>
             </p>
           </div>
           <div className="pb-1 text-right">
-            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/70">
               Run rate
             </p>
             <p className="mt-1 font-mono text-sm tabular-nums text-white/80">3.42</p>
@@ -63,8 +63,8 @@ export function ScorecardPanel() {
                 />
                 {batter.name}
               </span>
-              <span className="font-mono tabular-nums text-white/55">
-                {batter.runs} <span className="text-white/30">({batter.balls})</span>
+              <span className="font-mono tabular-nums text-white/70">
+                {batter.runs} <span className="text-white/70">({batter.balls})</span>
               </span>
             </div>
           ))}
@@ -72,10 +72,10 @@ export function ScorecardPanel() {
 
         <div className="mt-auto pt-3">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/40">
+            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/70">
               Last 6 overs
             </p>
-            <p className="font-mono text-[9px] tabular-nums text-white/45">14 runs</p>
+            <p className="font-mono text-[9px] tabular-nums text-white/70">14 runs</p>
           </div>
           <div className="mt-1.5 grid grid-cols-6 gap-1">
             {lastSix.map((run, index) => (
@@ -85,7 +85,7 @@ export function ScorecardPanel() {
                   "flex h-5 items-center justify-center rounded-[3px] font-mono text-[9px] tabular-nums",
                   run === 4 || run === 6
                     ? "bg-[#ffb612]/20 text-[#ffd77a]"
-                    : "bg-white/10 text-white/60",
+                    : "bg-white/10 text-white/70",
                 )}
               >
                 {run}
@@ -93,10 +93,10 @@ export function ScorecardPanel() {
             ))}
           </div>
           <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2.5">
-            <p className="text-[10px] text-white/45">
+            <p className="text-[10px] text-white/70">
               Partnership <span className="font-medium text-white/80">84</span>
             </p>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-white/35">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-white/70">
               RSA
               <span className="h-2.5 w-5 rounded-[2px] bg-[linear-gradient(90deg,#007a4d,#ffb612)]" />
             </span>
@@ -129,28 +129,28 @@ export function NowPlayingPanel() {
 
       <div className="relative flex h-full flex-col justify-between p-5">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
+          <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/70">
             <span className="size-1.5 rounded-full bg-[#2fd3a0]" />
             Now playing
           </span>
-          <ListMusic className="size-3.5 text-white/40" />
+          <ListMusic className="size-3.5 text-white/70" />
         </div>
 
         <div className="max-w-[64%]">
           <p className="truncate text-lg font-medium leading-tight text-white">Aadat</p>
-          <p className="mt-0.5 truncate text-[11px] text-white/55">Atif Aslam</p>
+          <p className="mt-0.5 truncate text-[11px] text-white/70">Atif Aslam</p>
 
           <div className="mt-3 flex items-center gap-2">
-            <span className="font-mono text-[9px] tabular-nums text-white/45">1:42</span>
+            <span className="font-mono text-[9px] tabular-nums text-white/70">1:42</span>
             <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/15">
               <span className="block h-full w-[41%] rounded-full bg-[#2fd3a0]" />
             </span>
-            <span className="font-mono text-[9px] tabular-nums text-white/45">4:12</span>
+            <span className="font-mono text-[9px] tabular-nums text-white/70">4:12</span>
           </div>
         </div>
 
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5 text-white/60">
+          <div className="flex items-center gap-2.5 text-white/70">
             <SkipBack className="size-3.5" />
             <span className="flex size-7 items-center justify-center rounded-full bg-white text-[#061a24]">
               <Pause className="size-3.5 fill-current" />

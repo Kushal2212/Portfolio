@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
 import { incrementPostViews } from "@/lib/posts";
+import { hasAnalyticsConsent } from "@/lib/consent";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  if (!hasAnalyticsConsent(request.headers.get("cookie"))) {
+    return new NextResponse(null, { status: 204 });
+  }
+
   const ip = getClientIp(request.headers);
   if (!rateLimit(`views:${ip}`, 30, 60_000).success) {
     return new NextResponse(null, { status: 429 });

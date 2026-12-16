@@ -47,7 +47,7 @@ export function TrackGrid({
                 <h3 className="truncate text-sm font-semibold tracking-tight">{track.title}</h3>
                 <p className="mt-0.5 truncate text-xs text-muted-foreground">{track.artist}</p>
               </div>
-              <Music2 className="mt-0.5 size-3.5 shrink-0 text-muted-foreground/60" />
+              <Music2 className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
             </div>
 
             {(track.album || track.year) && (
@@ -70,7 +70,7 @@ export function TrackGrid({
                   </a>
                 </Button>
               ) : (
-                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground/70">
+                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
                   On the shelf
                 </p>
               )}

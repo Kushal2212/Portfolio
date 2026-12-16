@@ -586,7 +586,7 @@ export function Hero({ settings }: { settings: Settings }) {
               aria-hidden="true"
             />
             <span className="min-w-0 flex-1 text-sm text-muted-foreground">
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/70 max-[380px]:hidden sm:text-[10px]">
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground max-[380px]:hidden sm:text-[10px]">
                 I need{" "}
               </span>
               <TypingCommandText reduce={reduce} />

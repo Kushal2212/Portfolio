@@ -77,7 +77,7 @@ export default async function BlogPage({
                 defaultValue={q}
                 placeholder="Search posts…"
                 aria-label="Search posts"
-                className="h-11 w-full rounded-full border border-border bg-card/70 pl-10 pr-24 text-sm shadow-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-ring focus:ring-2 focus:ring-ring/40"
+                className="h-11 w-full rounded-full border border-border bg-card/70 pl-10 pr-24 text-sm shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring"
               />
               <Button type="submit" size="sm" className="absolute right-1.5 top-1.5 h-8">
                 Search

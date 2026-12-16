@@ -356,7 +356,7 @@ export function PostEditor({
               value={title}
               onChange={(event) => updateTitle(event.target.value)}
               placeholder="A title worth clicking…"
-              className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none placeholder:text-muted-foreground/40"
+              className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none placeholder:text-muted-foreground"
             />
             {errors.title && <p className="mt-2 text-[11px] text-destructive">{errors.title}</p>}
 
@@ -369,7 +369,7 @@ export function PostEditor({
                   setSlug(slugify(event.target.value));
                 }}
                 placeholder="post-slug"
-                className="min-w-0 flex-1 bg-transparent font-mono text-[11px] text-foreground/80 outline-none placeholder:text-muted-foreground/40"
+                className="min-w-0 flex-1 bg-transparent font-mono text-[11px] text-foreground/80 outline-none placeholder:text-muted-foreground"
                 aria-label="Slug"
               />
               <button
@@ -437,7 +437,7 @@ export function PostEditor({
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
                 placeholder={"Write in Markdown. Start with a thought, then give it structure.\n\n## A heading\n\nSome paragraphs and maybe `inline code`."}
-                className="min-h-[520px] w-full resize-y bg-transparent p-5 font-mono text-[12.5px] leading-[1.85] outline-none placeholder:text-muted-foreground/40"
+                className="min-h-[520px] w-full resize-y bg-transparent p-5 font-mono text-[12.5px] leading-[1.85] outline-none placeholder:text-muted-foreground"
                 spellCheck
               />
             ) : (
@@ -484,7 +484,7 @@ export function PostEditor({
                   type="datetime-local"
                   value={publishedAt}
                   onChange={(event) => setPublishedAt(event.target.value)}
-                  className="h-9 w-full rounded-lg border border-input bg-background/60 px-2.5 text-[11px] text-foreground outline-none focus:ring-2 focus:ring-ring/50"
+                  className="h-9 w-full rounded-lg border border-input bg-background/60 px-2.5 text-[11px] text-foreground outline-none focus:ring-2 focus:ring-ring"
                 />
                 {errors.publishedAt && <p className="text-[10px] text-destructive">{errors.publishedAt}</p>}
                 {status === "PUBLISHED" && !publishedAt && (

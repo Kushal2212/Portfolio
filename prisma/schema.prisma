@@ -154,7 +154,7 @@ model Visit {
   path      String
   referrer  String?
   country   String?
-  city      String?
+  city      String? // legacy field; new analytics records store country only
   device    String?
   browser   String?
   os        String?

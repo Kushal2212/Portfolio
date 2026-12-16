@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import { usePathname } from "next/navigation";
+import { CONSENT_COOKIE, getCookieValue, parseConsentValue } from "@/lib/consent";
 
 function hasConsent() {
-  return localStorage.getItem("kd-consent") === "granted";
+  if (typeof document === "undefined") return false;
+  return parseConsentValue(getCookieValue(document.cookie, CONSENT_COOKIE))?.analytics === true;
 }
 
 export function AnalyticsTracker() {
@@ -12,9 +14,10 @@ export function AnalyticsTracker() {
 
   React.useEffect(() => {
     let cancelled = false;
+    const skip = pathname.startsWith("/control-room") || pathname.startsWith("/api");
 
     async function track() {
-      if (!hasConsent()) return;
+      if (cancelled || skip || !hasConsent()) return;
       const key = `kd-view:${pathname}`;
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
@@ -31,13 +34,12 @@ export function AnalyticsTracker() {
       }
     }
 
-    track();
+    if (!skip) void track();
 
     const onConsent = () => {
-      if (!cancelled) {
-        sessionStorage.removeItem(`kd-view:${pathname}`);
-        track();
-      }
+      if (cancelled || skip) return;
+      sessionStorage.removeItem(`kd-view:${pathname}`);
+      void track();
     };
     window.addEventListener("kd-consent-change", onConsent);
     return () => {
@@ -52,14 +54,27 @@ export function AnalyticsTracker() {
 export function ViewTracker({ slug }: { slug: string }) {
   React.useEffect(() => {
     const key = `kd-post-view:${slug}`;
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, "1");
-    fetch("/api/posts/view", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug }),
-      keepalive: true,
-    }).catch(() => {});
+
+    function track() {
+      if (!hasConsent()) return;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+      fetch("/api/posts/view", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug }),
+        keepalive: true,
+      }).catch(() => {});
+    }
+
+    void track();
+
+    const onConsent = () => {
+      sessionStorage.removeItem(key);
+      void track();
+    };
+    window.addEventListener("kd-consent-change", onConsent);
+    return () => window.removeEventListener("kd-consent-change", onConsent);
   }, [slug]);
 
   return null;

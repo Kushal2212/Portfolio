@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { footerLinks } from "@/lib/content";
+import { legalLinks } from "@/lib/legal";
 import { getSettings } from "@/lib/settings";
 import { SocialLinks } from "@/components/shared/social-links";
 import { BackToTop } from "@/components/shared/back-to-top";
+import { CookieSettingsButton } from "@/components/shared/cookie-settings-button";
 
 export async function Footer() {
   const settings = await getSettings();
@@ -50,25 +52,54 @@ export async function Footer() {
           </nav>
 
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Elsewhere</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Elsewhere
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li className="text-muted-foreground">{settings.location}</li>
               <li>
-                <Link href="/privacy" className="text-muted-foreground transition-colors hover:text-foreground">
-                  Privacy & cookies
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {settings.email}
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/credits"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Credits &amp; licences
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-[11px] text-muted-foreground sm:flex-row sm:items-center">
-          <p>
-            © {year} {settings.fullName}. Built with Next.js and a lot of patience.
-          </p>
-          <div className="flex items-center gap-4">
-            <span className="font-mono uppercase tracking-wider">{settings.hometown} · {year}</span>
-            <BackToTop />
+        <div className="mt-14 border-t border-border pt-6">
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px]">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <CookieSettingsButton className="text-[11px]" />
+          </nav>
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 text-[11px] text-muted-foreground sm:flex-row sm:items-center">
+            <p>
+              © {year} {settings.fullName}. All rights reserved unless otherwise credited.
+            </p>
+            <div className="flex items-center gap-4">
+              <span className="font-mono uppercase tracking-wider">
+                {settings.hometown} · {year}
+              </span>
+              <BackToTop />
+            </div>
           </div>
         </div>
       </div>

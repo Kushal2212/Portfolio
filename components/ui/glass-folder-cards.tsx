@@ -970,7 +970,7 @@ const GF_CSS = `
   --gf-fan: 0deg;
   --gf-stack: 15px;
   --gf-ink: #141416;
-  --gf-ink-soft: rgba(20, 20, 22, .55);
+  --gf-ink-soft: rgba(20, 20, 22, .72);
   position: relative;
   display: inline-block;
   flex: none;
@@ -980,7 +980,7 @@ const GF_CSS = `
   -webkit-tap-highlight-color: transparent;
   isolation: isolate;
 }
-.gf-root[data-tone="dark"] { --gf-ink: #f5f5f7; --gf-ink-soft: rgba(245, 245, 247, .58); }
+.gf-root[data-tone="dark"] { --gf-ink: #f5f5f7; --gf-ink-soft: rgba(245, 245, 247, .72); }
 .gf-root:hover, .gf-root:focus-within { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }
 .gf-root[data-open] { --gf-hinge: -24deg; --gf-lift: -96px; --gf-spread: 40px; --gf-fan: 5deg; --gf-stack: 30px; }
 

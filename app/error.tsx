@@ -28,7 +28,7 @@ export default function ErrorPage({
           and take a different path.
         </p>
         {error.digest && (
-          <p className="mt-3 font-mono text-[10px] text-muted-foreground/70">digest: {error.digest}</p>
+          <p className="mt-3 font-mono text-[10px] text-muted-foreground">digest: {error.digest}</p>
         )}
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button onClick={reset} className="rounded-full">

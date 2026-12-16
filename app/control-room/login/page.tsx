@@ -57,7 +57,7 @@ export default async function AdminLoginPage() {
           </div>
         </div>
 
-        <p className="relative z-10 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
+        <p className="relative z-10 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
           © {new Date().getFullYear()} {settings.fullName} · Admin v1.0
         </p>
       </div>

@@ -292,7 +292,7 @@ export function PostsTable({
                   </td>
                   <td className="px-2 py-3">
                     <Link href={`/control-room/blog/${post.id}/edit`} className="group block max-w-[180px] sm:max-w-[260px] lg:max-w-[320px]">
-                      <span className="block truncate text-[13px] font-medium group-hover:text-aqua">
+                      <span className="block truncate text-[13px] font-medium group-hover:text-brand">
                         {post.featured && <span className="mr-1.5 text-brand">★</span>}
                         {post.title}
                       </span>
@@ -314,7 +314,7 @@ export function PostsTable({
                       {post.tags.length > 2 && (
                         <span className="text-[9px] text-muted-foreground">+{post.tags.length - 2}</span>
                       )}
-                      {post.tags.length === 0 && <span className="text-[10px] text-muted-foreground/60">—</span>}
+                      {post.tags.length === 0 && <span className="text-[10px] text-muted-foreground">—</span>}
                     </div>
                   </td>
                   <td className="hidden whitespace-nowrap px-2 py-3 text-[11px] text-muted-foreground md:table-cell">

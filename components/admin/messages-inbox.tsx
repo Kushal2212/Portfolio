@@ -275,7 +275,7 @@ export function MessagesInbox({ messages }: { messages: Message[] }) {
                         <p className={cn("mt-0.5 truncate text-[11px]", message.status === "UNREAD" ? "text-foreground/80" : "text-muted-foreground")}>
                           {message.subject || "General enquiry"}
                         </p>
-                        <p className="mt-0.5 truncate text-[10px] text-muted-foreground/70">
+                        <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
                           {message.body}
                         </p>
                       </div>

@@ -18,7 +18,7 @@ export default async function AdminTestimonialsPage() {
         title="Testimonials"
         description={
           testimonials.length === 0
-            ? "Built-in sample quotes are live on the home page. Add your first testimonial to replace them."
+            ? "No testimonials yet. The home-page section stays hidden until you publish a real quote."
             : `${testimonials.length} ${testimonials.length === 1 ? "entry" : "entries"} · ${published} shown on the home page`
         }
       />
@@ -32,7 +32,7 @@ export default async function AdminTestimonialsPage() {
           published: item.published,
           order: item.order,
         }))}
-        usingFallback={testimonials.length === 0}
+        isEmpty={testimonials.length === 0}
       />
     </div>
   );

@@ -20,7 +20,7 @@ export function SkillsMarquee() {
           >
             <span className="size-1.5 rounded-full bg-brand/50" />
             {skill.name}
-            <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground/70">
+            <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
               {skill.group}
             </span>
           </div>

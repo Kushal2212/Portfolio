@@ -299,7 +299,7 @@ export function PhotoCarousel({ photos }: { photos: GalleryPhoto[] }) {
                           {photo.caption}
                         </span>
                       )}
-                      <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
+                      <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.18em] text-white/70">
                         {formatDate(photo.createdAt)}
                       </span>
                     </span>

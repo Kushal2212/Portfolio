@@ -78,7 +78,7 @@ export function FeaturedProjects({
                       <span className="text-right">
                         <span className="block text-base font-semibold leading-none text-white">{project.metric}</span>
                         {project.metricLabel && (
-                          <span className="mt-1 block text-[9px] uppercase tracking-wider text-white/60">{project.metricLabel}</span>
+                          <span className="mt-1 block text-[9px] uppercase tracking-wider text-white/70">{project.metricLabel}</span>
                         )}
                       </span>
                     )}

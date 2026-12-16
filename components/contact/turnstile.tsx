@@ -71,8 +71,27 @@ export function Turnstile({
   return (
     <div className="space-y-2">
       <div ref={container} />
-      <p className="text-[10px] text-muted-foreground">
-        Protected by Cloudflare Turnstile. No puzzles, just a quick check.
+      <p className="text-[10px] leading-relaxed text-muted-foreground">
+        Protected by Cloudflare Turnstile, which may process your IP address and browser signals to
+        block spam. See the{" "}
+        <a
+          href="https://www.cloudflare.com/privacypolicy/"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="underline underline-offset-2 hover:text-foreground"
+        >
+          Cloudflare privacy policy
+        </a>{" "}
+        and{" "}
+        <a
+          href="https://www.cloudflare.com/website-terms/"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="underline underline-offset-2 hover:text-foreground"
+        >
+          website terms
+        </a>
+        .
       </p>
     </div>
   );

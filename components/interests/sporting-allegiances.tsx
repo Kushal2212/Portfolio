@@ -259,7 +259,7 @@ export function SportingAllegiances() {
                   <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border/70">
                     {team.facts.map((fact) => (
                       <div key={fact.label} className="bg-card px-3 py-2.5">
-                        <dt className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground/80">
+                        <dt className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
                           {fact.label}
                         </dt>
                         <dd className="mt-1 truncate text-[12px] font-medium text-foreground">

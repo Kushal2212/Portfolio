@@ -174,7 +174,7 @@ export function Turntable({
               </div>
 
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/60">
+                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/70">
                   {active.album || (active.year ? String(active.year) : "Side A")}
                 </p>
                 <p className="mt-2 font-serif text-3xl leading-[1.05] tracking-tight sm:text-4xl">
@@ -229,7 +229,7 @@ export function Turntable({
                     <span
                       className={cn(
                         "w-7 shrink-0 font-mono text-[11px] tabular-nums transition-colors",
-                        isActive ? "text-brand" : "text-muted-foreground/70",
+                        isActive ? "text-brand" : "text-muted-foreground",
                       )}
                     >
                       {String(index + 1).padStart(2, "0")}

@@ -81,7 +81,8 @@ database name before any query string, e.g.
   view counts, share/copy-link buttons and related posts.
 - Contact form with server validation, honeypot, optional Cloudflare Turnstile,
   rate limiting and Resend notifications.
-- Privacy & cookies page, cookie consent banner, custom 404/error pages.
+- Legal pages (privacy, terms, cookies, refunds and credits), versioned cookie
+  consent with server-side analytics gating, custom 404/error pages.
 - Dark/light themes, responsive navigation, reduced-motion support.
 - Metadata, Open Graph/Twitter cards, dynamic OG image, sitemap and robots.
 
@@ -103,7 +104,8 @@ database name before any query string, e.g.
 - Music manager: add tracks or albums with cover art, year, note, listen link,
   publish/hide controls, ordering and delete confirmation.
 - Testimonials manager: add, edit, reorder, hide and delete the quotes shown on
-  the homepage. The built-in examples are used until the first entry exists.
+  the homepage. The section stays hidden until a real, permitted quote is
+  published.
 - Projects manager: add, edit, reorder, hide and delete selected work, including
   a cover photo upload (JPG/PNG/WebP), live and repository links, tags and an
   optional highlight metric. Uploaded covers also land in the media library.

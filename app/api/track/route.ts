@@ -2,12 +2,23 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
 import { isBot, normalizeReferrer, parseUserAgent } from "@/lib/analytics";
+import { hasAnalyticsConsent } from "@/lib/consent";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { SESSION_COOKIE } from "@/lib/session";
 
 export const runtime = "nodejs";
 
+const VISIT_RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
+const PURGE_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
 export async function POST(request: Request) {
+  const cookieHeader = request.headers.get("cookie") || "";
+
+  // Analytics is opt-in and enforced server-side against the consent cookie.
+  if (!hasAnalyticsConsent(cookieHeader)) {
+    return new NextResponse(null, { status: 204 });
+  }
+
   const ip = getClientIp(request.headers);
   const limit = rateLimit(`track:${ip}`, 60, 60_000);
   if (!limit.success) return new NextResponse(null, { status: 429 });
@@ -28,8 +39,7 @@ export async function POST(request: Request) {
   if (isBot(ua)) return new NextResponse(null, { status: 204 });
 
   // Don't count the owner browsing their own site.
-  const cookies = request.headers.get("cookie") || "";
-  if (cookies.includes(`${SESSION_COOKIE}=`)) {
+  if (cookieHeader.includes(`${SESSION_COOKIE}=`)) {
     return new NextResponse(null, { status: 204 });
   }
 
@@ -37,19 +47,26 @@ export async function POST(request: Request) {
   const host = request.headers.get("host") || undefined;
   const referrer = normalizeReferrer(body.referrer || null, host);
   const country = request.headers.get("x-vercel-ip-country") || null;
-  const city = request.headers.get("x-vercel-ip-city") || null;
 
-  const existingId = /kd_vid=([^;]+)/.exec(cookies)?.[1];
+  const existingId = /kd_vid=([^;]+)/.exec(cookieHeader)?.[1];
   const visitorId = existingId || randomUUID();
 
   try {
+    // Opportunistic retention cleanup: visits older than 12 months are removed.
+    const retention = globalThis as unknown as { __visitPurgeAt?: number };
+    if (!retention.__visitPurgeAt || Date.now() - retention.__visitPurgeAt > PURGE_INTERVAL_MS) {
+      retention.__visitPurgeAt = Date.now();
+      await prisma.visit
+        .deleteMany({ where: { createdAt: { lt: new Date(Date.now() - VISIT_RETENTION_MS) } } })
+        .catch(() => undefined);
+    }
+
     await prisma.visit.create({
       data: {
         visitorId,
         path,
         referrer,
         country,
-        city: city ? decodeURIComponent(city) : null,
         device,
         browser,
         os,

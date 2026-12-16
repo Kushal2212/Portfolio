@@ -541,7 +541,7 @@ function updateFlight(
 function HudCell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="px-3 py-2">
-      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">{label}</p>
+      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/70">{label}</p>
       <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#f1ece2]">{children}</p>
     </div>
   );
@@ -789,12 +789,12 @@ export function FlappyBird({ active }: { active: boolean }) {
                   </span>
                   <div>
                     <p className="font-serif text-2xl text-[#f1ece2]">Flappy bird</p>
-                    <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-white/60">
+                    <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-white/70">
                       A dusk flight through bamboo gates. One bird, no lives, endless road — keep
                       climbing as the gaps tighten.
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                  <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70">
                     <span className="rounded-full border border-white/15 px-2 py-1">1 life</span>
                     <span className="rounded-full border border-white/15 px-2 py-1">endless</span>
                     <span className="rounded-full border border-white/15 px-2 py-1">+1 per gate</span>
@@ -806,7 +806,7 @@ export function FlappyBird({ active }: { active: boolean }) {
                   >
                     <Play className="size-4 fill-current" /> Take off
                   </button>
-                  <p className="flex items-center gap-1.5 text-[10px] text-white/40">
+                  <p className="flex items-center gap-1.5 text-[10px] text-white/70">
                     <Keyboard className="size-3" /> Space or ↑ to flap · Esc pauses
                   </p>
                 </>
@@ -819,7 +819,7 @@ export function FlappyBird({ active }: { active: boolean }) {
                   </span>
                   <div>
                     <p className="font-serif text-2xl text-[#f1ece2]">Paused</p>
-                    <p className="mt-2 text-xs text-white/55">The bamboo waits.</p>
+                    <p className="mt-2 text-xs text-white/70">The bamboo waits.</p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-2">
                     <button
@@ -847,11 +847,11 @@ export function FlappyBird({ active }: { active: boolean }) {
                   </span>
                   <div>
                     <p className="font-serif text-2xl text-[#f1ece2]">Run over</p>
-                    <p className="mt-1 text-xs text-white/55">{message}</p>
+                    <p className="mt-1 text-xs text-white/70">{message}</p>
                     <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-[#f1ece2]">
                       {score}
                     </p>
-                    <p className="mt-1 text-[11px] text-white/50">
+                    <p className="mt-1 text-[11px] text-white/70">
                       {score} {score === 1 ? "gate" : "gates"} cleared
                       {best > 0 ? ` · best ${best}` : ""}
                     </p>

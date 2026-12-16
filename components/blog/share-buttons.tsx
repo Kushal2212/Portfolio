@@ -36,8 +36,8 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
       <Button variant="outline" size="sm" onClick={share} className="rounded-full">
         <Share2 className="size-3.5" /> Share
       </Button>
-      <Button variant="ghost" size="sm" onClick={copy} className="rounded-full text-muted-foreground">
-        {copied ? <Check className="size-3.5 text-brand" /> : <Link2 className="size-3.5" />}
+      <Button variant="ghost" size="sm" onClick={copy} className="rounded-full">
+        {copied ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
         {copied ? "Copied" : "Copy link"}
       </Button>
       <a

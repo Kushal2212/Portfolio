@@ -18,10 +18,10 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
           eyebrow="Working together"
           title={
             <>
-              A few words from <span className="font-serif font-normal">colleagues</span>.
+              A few words from <span className="font-serif font-normal">people I&apos;ve worked with</span>.
             </>
           }
-          description="People I have worked with over the years, in their own words."
+          description="Quotes from clients and collaborators, shared with their permission."
         />
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
