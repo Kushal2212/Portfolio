@@ -21,7 +21,7 @@ export default async function HomePage() {
   const [settings, posts, tracks, testimonialRows, projectRows] = await Promise.all([
     getSettings(),
     getRecentPosts(3),
-    getPublishedTracks(3),
+    getPublishedTracks(12),
     getPublicTestimonials(),
     getPublicProjects(),
   ]);
