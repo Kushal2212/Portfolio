@@ -228,7 +228,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             />
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {related.map((item, i) => (
-                <Reveal key={item.id} delay={i * 0.06}>
+                <Reveal key={item.id} delay={i * 0.06} className="h-full">
                   <PostCard post={item} />
                 </Reveal>
               ))}

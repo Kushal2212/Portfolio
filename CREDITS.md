@@ -14,9 +14,7 @@ third-party font CDN.
 
 | Typeface | Use | Licence |
 | --- | --- | --- |
-| Bricolage Grotesque | Display and headings | SIL Open Font License 1.1 |
-| Geist / Geist Mono | Body text and code labels | SIL Open Font License 1.1 |
-| Instrument Serif | Editorial accents | SIL Open Font License 1.1 |
+| Inter | All site text, headings, labels and code | SIL Open Font License 1.1 |
 
 ## Icons
 

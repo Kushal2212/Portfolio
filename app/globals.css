@@ -85,9 +85,9 @@
   --color-surface: var(--surface);
   --color-glass: var(--glass);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
@@ -208,11 +208,11 @@
   }
 
   .section-pad {
-    padding-block: 5rem;
+    padding-block: 4rem;
   }
 
   @media (min-width: 768px) {
-    .section-pad { padding-block: 7rem; }
+    .section-pad { padding-block: 5rem; }
   }
 
   .glass {
@@ -629,7 +629,7 @@
 .hero-name {
   position: relative;
   z-index: 2;
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(3rem, 7.4vw, 6rem);
   line-height: 0.92;
   letter-spacing: -0.035em;
@@ -1076,7 +1076,7 @@
   border-radius: 5px;
   background: var(--card);
   padding-inline: 0.25rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-sans-serif, system-ui, sans-serif;
   font-size: 10px;
   line-height: 1.5;
   box-shadow: 0 1px 0 color-mix(in oklab, var(--foreground) 12%, transparent);

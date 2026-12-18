@@ -12,7 +12,7 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <section className="border-t border-border bg-surface/50 py-20 md:py-28">
+    <section className="border-t border-border bg-surface/50 py-16 md:py-20">
       <div className="container-page">
         <SectionHeading
           eyebrow="Working together"

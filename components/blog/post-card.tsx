@@ -17,7 +17,7 @@ export function PostCard({
   return (
     <article
       className={cn(
-        "motion-card group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-aqua/30 hover:shadow-[0_28px_60px_-40px_rgba(0,0,0,0.5)]",
+        "motion-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:border-aqua/30 hover:shadow-[0_28px_60px_-40px_rgba(0,0,0,0.5)]",
         featured && "md:grid md:grid-cols-2",
         className,
       )}
@@ -55,7 +55,7 @@ export function PostCard({
         <h3
           className={cn(
             "mt-3 font-semibold leading-snug tracking-tight",
-            featured ? "text-2xl md:text-3xl" : "text-lg",
+            featured ? "text-2xl md:text-3xl" : "line-clamp-2 min-h-[3.5rem] text-lg",
           )}
         >
           <Link href={`/blog/${post.slug}`} className="transition-colors group-hover:text-brand">

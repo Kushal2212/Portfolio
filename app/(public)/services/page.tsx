@@ -488,7 +488,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-28 border-t border-border py-20 md:py-28">
+      <section id="services" className="scroll-mt-28 border-t border-border py-16 md:py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow="What I do"

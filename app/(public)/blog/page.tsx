@@ -156,7 +156,7 @@ export default async function BlogPage({
           ) : (
             <div className="motion-stage grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {gridPosts.map((post, index) => (
-                <Reveal key={post.id} delay={(index % 3) * 0.07}>
+                <Reveal key={post.id} delay={(index % 3) * 0.07} className="h-full">
                   <PostCard post={post} />
                 </Reveal>
               ))}

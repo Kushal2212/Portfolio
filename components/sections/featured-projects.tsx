@@ -87,44 +87,50 @@ export function FeaturedProjects({
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
+                    <h3 className="line-clamp-1 min-h-[1.75rem] text-lg font-semibold tracking-tight">
+                      {project.name}
+                    </h3>
                     <span className="mt-1 font-mono text-[10px] text-muted-foreground">0{index + 1}</span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
-                  <p className="mt-4 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                    {project.tags.join(" · ")}
+                  <p className="mt-2 line-clamp-3 min-h-[4.27rem] text-sm leading-relaxed text-muted-foreground">
+                    {project.summary}
                   </p>
-                  <div className="mt-auto flex items-center justify-between border-t border-border/70 pt-4">
-                    <Link
-                      href={`/contact?subject=${encodeURIComponent(`Question about ${project.name}`)}`}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 transition-colors hover:text-brand"
-                    >
-                      Ask about this project
-                      <ArrowUpRight className="motion-follow size-3.5" />
-                    </Link>
-                    <div className="flex items-center gap-3">
-                      {project.href && project.href !== "#" && (
-                        <a
-                          href={project.href}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground/70 transition-colors hover:text-brand"
-                        >
-                          Visit
-                          <ExternalLink className="size-3" />
-                        </a>
-                      )}
-                      {project.repo && (
-                        <a
-                          href={project.repo}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          aria-label={`${project.name} on GitHub`}
-                          className="text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                          <Github className="size-4" />
-                        </a>
-                      )}
+                  <div className="mt-auto pt-4">
+                    <p className="line-clamp-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                      {project.tags.join(" · ")}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-4">
+                      <Link
+                        href={`/contact?subject=${encodeURIComponent(`Question about ${project.name}`)}`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 transition-colors hover:text-brand"
+                      >
+                        Ask about this project
+                        <ArrowUpRight className="motion-follow size-3.5" />
+                      </Link>
+                      <div className="flex items-center gap-3">
+                        {project.href && project.href !== "#" && (
+                          <a
+                            href={project.href}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground/70 transition-colors hover:text-brand"
+                          >
+                            Visit
+                            <ExternalLink className="size-3" />
+                          </a>
+                        )}
+                        {project.repo && (
+                          <a
+                            href={project.repo}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            aria-label={`${project.name} on GitHub`}
+                            className="text-muted-foreground transition-colors hover:text-foreground"
+                          >
+                            <Github className="size-4" />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

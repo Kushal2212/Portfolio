@@ -51,18 +51,8 @@ export default async function CreditsPage() {
             </thead>
             <tbody>
               <tr>
-                <td>Bricolage Grotesque</td>
-                <td>Display and headings</td>
-                <td>SIL Open Font License 1.1</td>
-              </tr>
-              <tr>
-                <td>Geist and Geist Mono</td>
-                <td>Body text and code/labels</td>
-                <td>SIL Open Font License 1.1</td>
-              </tr>
-              <tr>
-                <td>Instrument Serif</td>
-                <td>Editorial accents</td>
+                <td>Inter</td>
+                <td>All site text, headings, labels and code</td>
                 <td>SIL Open Font License 1.1</td>
               </tr>
             </tbody>

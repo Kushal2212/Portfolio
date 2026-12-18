@@ -34,7 +34,7 @@ export function LatestPosts({ posts }: { posts: PostCardType[] }) {
         ) : (
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post, index) => (
-              <Reveal key={post.id} delay={index * 0.08}>
+              <Reveal key={post.id} delay={index * 0.08} className="h-full">
                 <PostCard post={post} />
               </Reveal>
             ))}

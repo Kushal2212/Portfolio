@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowUpRight,
   Download,
@@ -16,6 +15,7 @@ import { Timeline } from "@/components/aceternity/timeline";
 import { Reveal } from "@/components/aceternity/reveal";
 import { Button } from "@/components/ui/button";
 import { SocialLinks } from "@/components/shared/social-links";
+import { ProfileLanyard } from "@/components/about/profile-lanyard";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -34,7 +34,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-16 pt-32 sm:pt-40">
+      <section className="relative overflow-x-clip pb-16 pt-32 sm:pt-40">
         <div className="container-page relative z-10">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
             <span className="h-px w-8 bg-brand" /> About me
@@ -88,17 +88,7 @@ export default async function AboutPage() {
             </div>
 
             <Reveal className="relative mx-auto w-full max-w-sm lg:mx-0">
-              <div className="about-portrait relative mx-auto aspect-square w-full max-w-[21rem] lg:max-w-[22rem]">
-                <Image
-                  src={settings.heroPortraitUrl}
-                  alt={`Portrait of ${settings.fullName}`}
-                  fill
-                  priority
-                  quality={90}
-                  sizes="(max-width: 1024px) 80vw, 22rem"
-                  className="object-contain"
-                />
-              </div>
+              <ProfileLanyard settings={settings} />
             </Reveal>
           </div>
         </div>

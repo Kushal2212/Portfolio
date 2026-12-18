@@ -12,7 +12,7 @@ export function ContactCTA({ settings }: { settings: Settings }) {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(50%_60%_at_50%_100%,color-mix(in_oklab,var(--brand-strong)_24%,transparent),transparent_72%)]"
       />
 
-      <div className="container-page relative py-24 md:py-32">
+      <div className="container-page relative py-16 md:py-20">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl md:text-6xl">
             Want to work
