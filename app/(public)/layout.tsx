@@ -21,7 +21,6 @@ export default async function PublicLayout({ children }: { children: React.React
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />
-      <div aria-hidden="true" className="page-sweep" />
     </>
   );
 }

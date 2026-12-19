@@ -63,10 +63,42 @@ export function formatBytes(bytes: number) {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
 }
 
+/**
+ * Vercel redirects the bare domain to the www host. Normalise the configured
+ * origin so canonical tags, the sitemap, RSS and Open Graph URLs always use
+ * the host that actually serves the page (no redirect hops for crawlers).
+ */
+const CANONICAL_HOST_ALIASES: Record<string, string> = {
+  "kushal-dahal.com.np": "www.kushal-dahal.com.np",
+};
+
+function normalizeCanonicalUrl(url: URL) {
+  const canonicalHost = CANONICAL_HOST_ALIASES[url.hostname.toLowerCase()];
+  if (!canonicalHost) return url;
+  url.protocol = "https:";
+  url.hostname = canonicalHost;
+  url.port = "";
+  return url;
+}
+
+export function siteUrl() {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").trim();
+  try {
+    return normalizeCanonicalUrl(new URL(raw)).origin;
+  } catch {
+    return "http://localhost:3000";
+  }
+}
+
 export function absoluteUrl(path = "") {
-  if (/^https?:\/\//i.test(path)) return path;
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  return `${base.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      return normalizeCanonicalUrl(new URL(path)).toString();
+    } catch {
+      return path;
+    }
+  }
+  return `${siteUrl()}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export function initials(name: string) {

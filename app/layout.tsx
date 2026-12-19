@@ -5,7 +5,7 @@ import { Providers } from "@/components/shared/providers";
 import { AnalyticsTracker } from "@/components/shared/analytics-tracker";
 import { CookieConsent } from "@/components/shared/cookie-consent";
 import { getSettings } from "@/lib/settings";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, siteUrl } from "@/lib/utils";
 import { siteConfig } from "@/lib/content";
 
 const inter = Inter({
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = settings.seoDescription || siteConfig.description;
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    metadataBase: new URL(siteUrl()),
     title: {
       default: title,
       template: `%s — ${settings.fullName}`,

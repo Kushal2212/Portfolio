@@ -1,10 +1,12 @@
+import { siteUrl } from "@/lib/utils";
+
 export const siteConfig = {
   name: "Kushal Dahal",
   shortName: "Kushal",
   role: "Full-Stack Engineer",
   description:
     "Kushal Dahal is a full-stack engineer from Madi, Sankhuwasabha. He builds calm, useful websites and writes about the work.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: siteUrl(),
   locale: "en_US",
 };
 

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getSettings } from "@/lib/settings";
+import { siteUrl } from "@/lib/utils";
 
 export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
@@ -20,10 +21,8 @@ const palette = {
 
 /** Canonical host without the www prefix, used for the footer wordmark. */
 function siteHost() {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!raw) return "kushal-dahal.com.np";
   try {
-    return new URL(raw).host.replace(/^www\./, "");
+    return new URL(siteUrl()).host.replace(/^www\./, "");
   } catch {
     return "kushal-dahal.com.np";
   }
