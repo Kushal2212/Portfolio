@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
-import { isBot, normalizeReferrer, parseUserAgent } from "@/lib/analytics";
-import { hasAnalyticsConsent } from "@/lib/consent";
+import { isBot, isTrackableHost, normalizeReferrer, parseUserAgent } from "@/lib/analytics";
+import { VISITOR_COOKIE, getCookieValue, hasAnalyticsConsent } from "@/lib/consent";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
-import { SESSION_COOKIE } from "@/lib/session";
+import { hasAdminSession } from "@/lib/session";
 
 export const runtime = "nodejs";
 
@@ -13,6 +13,11 @@ const PURGE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
 export async function POST(request: Request) {
   const cookieHeader = request.headers.get("cookie") || "";
+
+  // Ignore local development, LAN and preview deployments entirely.
+  if (!isTrackableHost(request.headers.get("host"))) {
+    return new NextResponse(null, { status: 204 });
+  }
 
   // Analytics is opt-in and enforced server-side against the consent cookie.
   if (!hasAnalyticsConsent(cookieHeader)) {
@@ -38,8 +43,8 @@ export async function POST(request: Request) {
   const ua = request.headers.get("user-agent") || "";
   if (isBot(ua)) return new NextResponse(null, { status: 204 });
 
-  // Don't count the owner browsing their own site.
-  if (cookieHeader.includes(`${SESSION_COOKIE}=`)) {
+  // Don't count the owner browsing their own site while signed in to admin.
+  if (await hasAdminSession(cookieHeader)) {
     return new NextResponse(null, { status: 204 });
   }
 
@@ -48,8 +53,9 @@ export async function POST(request: Request) {
   const referrer = normalizeReferrer(body.referrer || null, host);
   const country = request.headers.get("x-vercel-ip-country") || null;
 
-  const existingId = /kd_vid=([^;]+)/.exec(cookieHeader)?.[1];
-  const visitorId = existingId || randomUUID();
+  const existingId = getCookieValue(cookieHeader, VISITOR_COOKIE);
+  const keepExisting = Boolean(existingId && /^[A-Za-z0-9_-]{8,64}$/.test(existingId));
+  const visitorId = keepExisting ? existingId! : randomUUID();
 
   try {
     // Opportunistic retention cleanup: visits older than 12 months are removed.
@@ -78,8 +84,8 @@ export async function POST(request: Request) {
   }
 
   const response = new NextResponse(null, { status: 204 });
-  if (!existingId) {
-    response.cookies.set("kd_vid", visitorId, {
+  if (!keepExisting) {
+    response.cookies.set(VISITOR_COOKIE, visitorId, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",

@@ -1,12 +1,25 @@
 import { NextResponse } from "next/server";
 import { incrementPostViews } from "@/lib/posts";
 import { hasAnalyticsConsent } from "@/lib/consent";
+import { isTrackableHost } from "@/lib/analytics";
+import { hasAdminSession } from "@/lib/session";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  if (!hasAnalyticsConsent(request.headers.get("cookie"))) {
+  const cookieHeader = request.headers.get("cookie") || "";
+
+  if (!isTrackableHost(request.headers.get("host"))) {
+    return new NextResponse(null, { status: 204 });
+  }
+
+  if (!hasAnalyticsConsent(cookieHeader)) {
+    return new NextResponse(null, { status: 204 });
+  }
+
+  // Owner views from a signed-in admin browser should not inflate post counts.
+  if (await hasAdminSession(cookieHeader)) {
     return new NextResponse(null, { status: 204 });
   }
 

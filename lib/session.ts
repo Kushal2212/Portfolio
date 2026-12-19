@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
+import { getCookieValue } from "@/lib/consent";
 
 export const SESSION_COOKIE = "kd_session";
 export const SESSION_DAYS = 7;
@@ -45,4 +46,15 @@ export async function verifySessionToken(token?: string | null) {
   } catch {
     return null;
   }
+}
+
+/**
+ * True when the request carries a valid admin session cookie. Used to keep the
+ * owner's own visits and post views out of analytics while they are signed in.
+ */
+export async function hasAdminSession(cookieHeader: string | null | undefined) {
+  const token = getCookieValue(cookieHeader, SESSION_COOKIE);
+  if (!token) return false;
+  const session = await verifySessionToken(token);
+  return session?.role === "ADMIN";
 }

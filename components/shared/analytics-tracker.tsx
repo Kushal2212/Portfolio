@@ -3,10 +3,21 @@
 import * as React from "react";
 import { usePathname } from "next/navigation";
 import { CONSENT_COOKIE, getCookieValue, parseConsentValue } from "@/lib/consent";
+import { isAnalyticsHost } from "@/lib/analytics";
 
 function hasConsent() {
   if (typeof document === "undefined") return false;
   return parseConsentValue(getCookieValue(document.cookie, CONSENT_COOKIE))?.analytics === true;
+}
+
+/**
+ * Only send analytics from the live production site, and never from automated
+ * browsers (local QA / WebDriver). The API routes repeat these checks.
+ */
+function canTrackInBrowser() {
+  if (typeof window === "undefined") return false;
+  if (window.navigator.webdriver) return false;
+  return isAnalyticsHost(window.location.hostname);
 }
 
 export function AnalyticsTracker() {
@@ -17,7 +28,7 @@ export function AnalyticsTracker() {
     const skip = pathname.startsWith("/control-room") || pathname.startsWith("/api");
 
     async function track() {
-      if (cancelled || skip || !hasConsent()) return;
+      if (cancelled || skip || !hasConsent() || !canTrackInBrowser()) return;
       const key = `kd-view:${pathname}`;
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
@@ -56,7 +67,7 @@ export function ViewTracker({ slug }: { slug: string }) {
     const key = `kd-post-view:${slug}`;
 
     function track() {
-      if (!hasConsent()) return;
+      if (!hasConsent() || !canTrackInBrowser()) return;
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
       fetch("/api/posts/view", {

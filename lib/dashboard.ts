@@ -16,9 +16,6 @@ export async function getDashboardData() {
 
   try {
     const [
-      totalVisitorsToday,
-      totalVisitorsWeek,
-      totalVisitorsMonth,
       totalPosts,
       publishedPosts,
       unreadMessages,
@@ -28,9 +25,6 @@ export async function getDashboardData() {
       recentPosts,
       visits,
     ] = await Promise.all([
-      prisma.visit.count({ where: { createdAt: { gte: today } } }),
-      prisma.visit.count({ where: { createdAt: { gte: week } } }),
-      prisma.visit.count({ where: { createdAt: { gte: month } } }),
       prisma.post.count(),
       prisma.post.count({ where: { status: "PUBLISHED" } }),
       prisma.message.count({ where: { status: "UNREAD" } }),
@@ -41,8 +35,12 @@ export async function getDashboardData() {
       prisma.visit.findMany({ where: { createdAt: { gte: month } }, orderBy: { createdAt: "asc" } }),
     ]);
 
-    const uniqueMonth = new Set(visits.map((v) => v.visitorId)).size;
-    const uniqueToday = new Set(visits.filter((v) => v.createdAt >= today).map((v) => v.visitorId)).size;
+    const uniqueIds = (from: Date) =>
+      new Set(visits.filter((v) => v.createdAt >= from).map((v) => v.visitorId)).size;
+    const uniqueToday = uniqueIds(today);
+    const uniqueWeek = uniqueIds(week);
+    const uniqueMonth = uniqueIds(month);
+    const monthViews = visits.filter((v) => v.createdAt >= month).length;
 
     const daily = Array.from({ length: 30 }, (_, i) => {
       const day = startOfDaysAgo(30);
@@ -66,9 +64,11 @@ export async function getDashboardData() {
     return {
       active,
       visitors: {
-        today: totalVisitorsToday,
-        week: totalVisitorsWeek,
-        month: totalVisitorsMonth,
+        // Unique people, not page views, so the dashboard card is not inflated
+        // by one person reading several pages.
+        today: uniqueToday,
+        week: uniqueWeek,
+        month: monthViews,
         uniqueMonth,
         uniqueToday,
       },
@@ -138,9 +138,18 @@ export async function getVisitorAnalytics(days = 30) {
     ).size;
 
     const recent = await prisma.visit.findMany({
+      where: { createdAt: { gte: from } },
       orderBy: { createdAt: "desc" },
-      take: 8,
-      select: { path: true, country: true, device: true, createdAt: true },
+      take: 12,
+      select: {
+        path: true,
+        country: true,
+        device: true,
+        browser: true,
+        os: true,
+        referrer: true,
+        createdAt: true,
+      },
     });
 
     return { ...summary, daily, active, recent, days };

@@ -84,9 +84,9 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Visitors today"
+          label="Unique visitors today"
           value={data.visitors.today.toLocaleString()}
-          hint={`${data.visitors.week.toLocaleString()} this week`}
+          hint={`${data.visitors.week.toLocaleString()} unique this week`}
           icon={Users}
           href="/control-room/visitors"
         />

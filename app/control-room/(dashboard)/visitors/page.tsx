@@ -23,6 +23,30 @@ import { cn, formatDateTime } from "@/lib/utils";
 export const metadata = { title: "Visitors" };
 export const dynamic = "force-dynamic";
 
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+function countryLabel(code: string | null | undefined) {
+  if (!code) return "Location unavailable";
+  try {
+    return regionNames.of(code.toUpperCase()) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+function deviceSummary(visit: {
+  device?: string | null;
+  browser?: string | null;
+  os?: string | null;
+}) {
+  const browserOs =
+    visit.browser && visit.os
+      ? `${visit.browser} on ${visit.os}`
+      : visit.browser || visit.os || null;
+  const parts = [visit.device, browserOs].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : "Device not recorded";
+}
+
 const ranges = [
   { days: 7, label: "7 days" },
   { days: 30, label: "30 days" },
@@ -46,7 +70,7 @@ export default async function AdminVisitorsPage({
     <div className="mx-auto max-w-6xl">
       <PageHeader
         title="Visitors"
-        description="First-party, cookie-based analytics. No raw IP addresses are ever stored."
+        description="First-party, cookie-based analytics from the live site only. Local development, preview builds, bots and signed-in admin visits are excluded. No raw IP addresses are stored."
       >
         <div className="flex rounded-full border border-border bg-card p-0.5">
           {ranges.map((range) => (
@@ -95,7 +119,11 @@ export default async function AdminVisitorsPage({
         <StatCard
           label="Countries"
           value={data.countries.length}
-          hint={data.countries[0]?.name ? `Top: ${data.countries[0].name}` : "No geography yet"}
+          hint={
+            data.countries[0]?.name
+              ? `Top: ${countryLabel(data.countries[0].name)}`
+              : "No geography yet"
+          }
           icon={Globe2}
         />
       </div>
@@ -177,7 +205,7 @@ export default async function AdminVisitorsPage({
             {data.countries.length === 0 && <p className="py-6 text-center text-xs text-muted-foreground">No geography yet.</p>}
             {data.countries.slice(0, 6).map((country) => (
               <div key={country.name} className="flex items-center justify-between gap-3 text-[11px]">
-                <span className="truncate text-foreground/80">{country.name}</span>
+                <span className="truncate text-foreground/80">{countryLabel(country.name)}</span>
                 <span className="font-mono text-[10px] text-muted-foreground">{country.value}</span>
               </div>
             ))}
@@ -234,10 +262,12 @@ export default async function AdminVisitorsPage({
           <div className="flex items-center gap-2 border-b border-border px-5 py-3.5">
             <MonitorSmartphone className="size-3.5 text-brand" />
             <p className="text-sm font-semibold">Recent visits</p>
-            <span className="ml-auto text-[10px] text-muted-foreground">Latest 8</span>
+            <span className="ml-auto text-[10px] text-muted-foreground">Latest 12</span>
           </div>
           {data.recent.length === 0 ? (
-            <p className="p-6 text-center text-xs text-muted-foreground">No visits recorded yet.</p>
+            <p className="p-6 text-center text-xs text-muted-foreground">
+              No visits recorded in this range.
+            </p>
           ) : (
             <div className="divide-y divide-border">
               {data.recent.map((visit, index) => (
@@ -246,12 +276,19 @@ export default async function AdminVisitorsPage({
                     <Globe2 className="size-3" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-mono text-[10px] text-foreground/80">{visit.path}</span>
-                    <span className="block text-[9px] text-muted-foreground">
-                      {visit.country || "Unknown"} · {visit.device || "Desktop"}
+                    <span className="block truncate font-mono text-[10px] text-foreground/80">
+                      {visit.path}
+                    </span>
+                    <span className="block truncate text-[9px] text-muted-foreground">
+                      {countryLabel(visit.country)} · {deviceSummary(visit)}
                     </span>
                   </span>
-                  <span className="shrink-0 text-[9px] text-muted-foreground">{formatDateTime(visit.createdAt)}</span>
+                  <span
+                    className="shrink-0 text-[9px] text-muted-foreground"
+                    title={visit.referrer && visit.referrer !== "Direct" ? `Referrer: ${visit.referrer}` : undefined}
+                  >
+                    {formatDateTime(visit.createdAt)}
+                  </span>
                 </div>
               ))}
             </div>
