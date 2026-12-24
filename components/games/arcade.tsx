@@ -11,7 +11,7 @@ type GameId = "flappy" | "memory";
 
 const games: { id: GameId; label: string; hint: string; icon: typeof Bird }[] = [
   { id: "flappy", label: "Flappy bird", hint: "endless · one life", icon: Bird },
-  { id: "memory", label: "Memory match", hint: "6 pairs · no clock", icon: Layers },
+  { id: "memory", label: "Memory match", hint: "12 pairs · CS & IT", icon: Layers },
 ];
 
 export function Arcade({ deck }: { deck: MemoryCard[] }) {

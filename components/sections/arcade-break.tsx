@@ -17,7 +17,7 @@ export function ArcadeBreak({ deck }: { deck: MemoryCard[] }) {
               Press <span className="font-serif font-normal">play</span>.
             </>
           }
-          description="Two small games I built from scratch — fly the bamboo road in Flappy Bird, or pair projects and tools in Memory Match. No installs, no accounts; best runs stay in your browser."
+          description="Two small games I built from scratch — fly the bamboo road in Flappy Bird, or pair core CS and IT concepts in Memory Match. No installs, no accounts; best runs stay in your browser."
           action={
             <Button asChild variant="outline" className="rounded-full">
               <Link href="/play">

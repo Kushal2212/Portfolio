@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { shuffle, type MemoryCard } from "@/lib/games";
 import { saveFewestMoves, useFewestMoves } from "@/components/games/best-score";
 
-const BEST_KEY = "kd:arcade:memory";
+const BEST_KEY = "kd:arcade:memory:12";
 
 function formatTime(ms: number) {
   if (!ms) return "0:00";
@@ -26,7 +26,7 @@ function HudCell({ label, children }: { label: string; children: React.ReactNode
 }
 
 /**
- * Memory match built from real project summaries plus tools from the stack.
+ * Memory match with twelve core CS and IT concepts.
  * The initial shuffled deck is rendered on the server and passed in, so the
  * first paint is already playable without a hydration mismatch.
  */
@@ -125,7 +125,7 @@ export function MemoryMatch({ deck: initialDeck }: { deck: MemoryCard[] }) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[30rem]">
+    <div className="mx-auto w-full max-w-[34rem]">
       <div className="grid grid-cols-4 divide-x divide-border overflow-hidden rounded-xl border border-border bg-card/60">
         <HudCell label="Moves">{moves}</HudCell>
         <HudCell label="Pairs">
@@ -135,7 +135,7 @@ export function MemoryMatch({ deck: initialDeck }: { deck: MemoryCard[] }) {
         <HudCell label="Best">{best || "—"}</HudCell>
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
+      <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-2.5">
         {deck.map((card) => {
           const isOpen = open.includes(card.id);
           const isMatched = matched.includes(card.name);
@@ -174,7 +174,7 @@ export function MemoryMatch({ deck: initialDeck }: { deck: MemoryCard[] }) {
                       : "border-border bg-card text-foreground",
                   )}
                 >
-                  <span className="line-clamp-3 px-1.5 text-center text-[10px] font-medium leading-[1.2] sm:text-[11px]">
+                  <span className="line-clamp-3 px-1 text-center text-[10px] font-medium leading-[1.2] sm:text-[10.5px]">
                     {card.name}
                   </span>
                   {isMatched && (
@@ -235,7 +235,7 @@ export function MemoryMatch({ deck: initialDeck }: { deck: MemoryCard[] }) {
               <Timer className="size-4" />
             </span>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Flip two cards to pair a project or a tool from the stack. Every match opens its
+              Flip two cards to pair a computer science or IT concept. Every match opens its
               note.
             </p>
           </div>
@@ -243,7 +243,7 @@ export function MemoryMatch({ deck: initialDeck }: { deck: MemoryCard[] }) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
-        <span>Six pairs · {moves === 0 ? "clock starts on your first flip" : formatTime(elapsed)}</span>
+        <span>{totalPairs} pairs · {moves === 0 ? "clock starts on your first flip" : formatTime(elapsed)}</span>
         <button
           type="button"
           onClick={reset}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Gamepad2, Keyboard, Trophy } from "lucide-react";
-import { getPublicProjects } from "@/lib/projects";
-import { buildProjectDeck, type MemoryPair } from "@/lib/games";
+import { buildMemoryDeck } from "@/lib/games";
 import { Arcade } from "@/components/games/arcade";
 import { Reveal } from "@/components/aceternity/reveal";
 import { pageMetadata } from "@/lib/seo";
@@ -9,22 +8,15 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Play",
   description:
-    "Two small browser games built from scratch: fly the bamboo gates in Flappy Bird, or pair projects and tools in Memory Match.",
+    "Two small browser games built from scratch: fly the bamboo gates in Flappy Bird, or pair core CS and IT concepts in Memory Match.",
   path: "/play",
   imageTitle: "Press play",
 });
 
 export const revalidate = 600;
 
-export default async function PlayPage() {
-  const projects = await getPublicProjects();
-
-  const projectPairs: MemoryPair[] = (projects ?? []).map((project) => ({
-    name: project.name,
-    note: project.summary,
-  }));
-
-  const deck = buildProjectDeck(projectPairs);
+export default function PlayPage() {
+  const deck = buildMemoryDeck();
 
   return (
     <>
@@ -72,8 +64,8 @@ export default async function PlayPage() {
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Canvas and plain React state. The flappy bird runs its own animation loop with
-                parallax hills and bamboo gates, and the memory deck is dealt from real project
-                notes.
+                parallax hills and bamboo gates, and the memory deck covers twelve computer
+                science and IT fundamentals.
               </p>
             </div>
             <div>

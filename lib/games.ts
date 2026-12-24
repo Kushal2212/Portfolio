@@ -2,50 +2,61 @@ export type MemoryPair = { name: string; note: string };
 export type MemoryCard = MemoryPair & { id: string };
 
 /**
- * Cards for the memory game. Real projects come from the database; the rest of
- * the deck is filled with tools from the stack so the board always has enough
- * pairs to be interesting.
+ * Cards for Memory Match: twelve core computer science and IT concepts, each
+ * paired with a short plain-English note revealed when the pair is matched.
  */
-export const stackPairs: MemoryPair[] = [
+export const memoryPairs: MemoryPair[] = [
   {
-    name: "Next.js",
-    note: "App Router, server components and the fetch cache — most of this site.",
+    name: "HTTP",
+    note: "The request/response protocol browsers use to fetch pages; methods and status codes live here.",
   },
   {
-    name: "TypeScript",
-    note: "Types on the API, the queries and every component in between.",
+    name: "DNS",
+    note: "Phonebook for the internet: turns names like example.com into IP addresses before a request can go out.",
   },
   {
-    name: "PostgreSQL",
-    note: "Relational data with careful indexes; the boring reliability I like.",
+    name: "TCP",
+    note: "Connection-oriented transport that orders, acknowledges and retries packets so data arrives intact.",
   },
   {
-    name: "Prisma",
-    note: "Typed queries and migrations that stay readable six months later.",
+    name: "API",
+    note: "A defined contract between programs — endpoints, inputs and responses — so implementation details can change.",
   },
   {
-    name: "Python",
-    note: "Flask, OpenCV and a cardamom leaf classifier that started as coursework.",
+    name: "Cache",
+    note: "A fast copy of data kept close at hand so the next read skips the slow origin. Invalidation is the hard part.",
   },
   {
-    name: "Docker",
-    note: "Reproducible environments, from the laptop to the server.",
+    name: "SQL",
+    note: "Declarative queries for relational data: joins, filters and indexes do the heavy lifting.",
+  },
+  {
+    name: "Git",
+    note: "Distributed version control — commits, branches and merges keep every change reversible.",
+  },
+  {
+    name: "Stack",
+    note: "Last-in, first-out structure used for call frames, undo history and parsing; push and pop at one end.",
+  },
+  {
+    name: "Queue",
+    note: "First-in, first-out structure for jobs and messages; add at the back and take from the front.",
+  },
+  {
+    name: "Hash table",
+    note: "Key-value lookups near O(1): a hash function picks a bucket, and collisions need a plan.",
+  },
+  {
+    name: "Recursion",
+    note: "A function that calls itself on a smaller input until it reaches a base case.",
+  },
+  {
+    name: "Load balancer",
+    note: "Sits in front of several servers and spreads incoming traffic so no single machine takes the full load.",
   },
 ];
 
-/** Keeps the board playable if the project table is empty or unreachable. */
-export const fallbackPairs: MemoryPair[] = [
-  {
-    name: "Design systems",
-    note: "The same spacing, type and colour tokens across every page.",
-  },
-  {
-    name: "Performance",
-    note: "Static pages, small bundles and images that load when they are needed.",
-  },
-];
-
-export const PAIRS_PER_BOARD = 6;
+export const PAIRS_PER_BOARD = memoryPairs.length;
 
 export function shuffle<T>(input: T[]): T[] {
   const list = [...input];
@@ -57,30 +68,22 @@ export function shuffle<T>(input: T[]): T[] {
 }
 
 /**
- * Builds a shuffled 12-card board from up to six unique pairs. IDs are stable
+ * Builds a shuffled 24-card board from up to twelve unique pairs. IDs are stable
  * per card so React keys and comparisons stay simple.
  */
-export function buildMemoryDeck(pairs: MemoryPair[]): MemoryCard[] {
-  const seen = new Set<string>();
-  const unique: MemoryPair[] = [];
+export function buildMemoryDeck(pairs: MemoryPair[] = memoryPairs): MemoryCard[] {
+  const unique = new Map<string, MemoryPair>();
 
-  for (const pair of [...pairs, ...stackPairs]) {
-    if (!pair.name || seen.has(pair.name)) continue;
-    seen.add(pair.name);
-    unique.push(pair);
-    if (unique.length === PAIRS_PER_BOARD) break;
+  for (const pair of pairs) {
+    if (!pair.name || unique.has(pair.name)) continue;
+    unique.set(pair.name, pair);
+    if (unique.size === PAIRS_PER_BOARD) break;
   }
 
-  return shuffle(unique.flatMap((pair, index) => [
-    { ...pair, id: `${index}-a` },
-    { ...pair, id: `${index}-b` },
-  ]));
-}
-
-/**
- * Board for the project deck: real projects first, fallbacks only when there
- * are fewer than two, so the game always has something to pair.
- */
-export function buildProjectDeck(projects: MemoryPair[]): MemoryCard[] {
-  return buildMemoryDeck(projects.length >= 2 ? projects : [...projects, ...fallbackPairs]);
+  return shuffle(
+    [...unique.values()].flatMap((pair, index) => [
+      { ...pair, id: `${index}-a` },
+      { ...pair, id: `${index}-b` },
+    ]),
+  );
 }

@@ -192,8 +192,8 @@ export default async function InterestsPage() {
                   </p>
                   <h2 className="mt-1 text-xl font-semibold tracking-tight">Play a round.</h2>
                   <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    Fly the bamboo road in Flappy Bird, or pair projects and tools in Memory
-                    Match. Two small games, no installs.
+                    Fly the bamboo road in Flappy Bird, or pair core CS and IT concepts in
+                    Memory Match. Two small games, no installs.
                   </p>
                 </div>
               </div>

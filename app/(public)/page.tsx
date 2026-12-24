@@ -12,7 +12,7 @@ import { getRecentPosts } from "@/lib/posts";
 import { getPublishedTracks } from "@/lib/music";
 import { getPublicTestimonials } from "@/lib/testimonials";
 import { getPublicProjects } from "@/lib/projects";
-import { buildProjectDeck } from "@/lib/games";
+import { buildMemoryDeck } from "@/lib/games";
 import { absoluteUrl } from "@/lib/utils";
 
 export const revalidate = 300;
@@ -28,9 +28,7 @@ export default async function HomePage() {
 
   const testimonials = testimonialRows ?? [];
   const projects = projectRows ?? [];
-  const deck = buildProjectDeck(
-    projects.map((project) => ({ name: project.name, note: project.summary })),
-  );
+  const deck = buildMemoryDeck();
   const githubUrl = settings.socials.find(
     (social) => social.label.toLowerCase() === "github",
   )?.href;
